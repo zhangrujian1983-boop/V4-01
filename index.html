@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="突破高考">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},options:{skipHtmlTags:['script','noscript','style','textarea']},startup:{typeset:false}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous" defer></script>
+<title>突破高考 · 全能AI学习系统 V4</title>
+<style>
+/* ═══ THEMES ═══ */
+:root{--bg:#0a0a0a;--bg2:#131313;--bg3:#1a1a1a;--bg4:#222;--bg5:#2a2a2a;--border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.13);--text:#e8e5df;--text2:#8a8680;--text3:#4a4845;--accent:#E8593C;--accent2:#F2A623;--green:#22A97A;--blue:#4090DD;--purple:#8B7FE8;--red:#E04545;--shadow:0 2px 12px rgba(0,0,0,.3)}
+[data-theme="white"]{--bg:#fff;--bg2:#f7f7f7;--bg3:#f0f0f0;--bg4:#e8e8e8;--bg5:#e0e0e0;--border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.15);--text:#1a1a1a;--text2:#555;--text3:#999;--shadow:0 2px 12px rgba(0,0,0,.08)}
+[data-theme="green"]{--bg:#f0f4ee;--bg2:#e8ede5;--bg3:#dfe6db;--bg4:#d5ddd1;--bg5:#ccd5c7;--border:rgba(60,100,50,.12);--border2:rgba(60,100,50,.22);--text:#1e2e1a;--text2:#4a6040;--text3:#7a9870;--accent:#2E7D32;--shadow:0 2px 12px rgba(60,100,50,.12)}
+[data-theme="warm"]{--bg:#fdf6e3;--bg2:#f7eed4;--bg3:#f0e4c4;--bg4:#e8d8b0;--bg5:#dfcc9e;--border:rgba(140,100,40,.12);--border2:rgba(140,100,40,.22);--text:#2c1e0a;--text2:#6b4e20;--text3:#a88050;--accent:#C0392B;--shadow:0 2px 12px rgba(140,100,40,.1)}
+[data-theme="blue"]{--bg:#f0f4f8;--bg2:#e4ecf4;--bg3:#d8e4ef;--bg4:#ccdae8;--bg5:#c0d0e2;--border:rgba(30,70,120,.1);--border2:rgba(30,70,120,.2);--text:#0d2137;--text2:#3a5878;--text3:#7090b0;--accent:#1565C0;--shadow:0 2px 12px rgba(30,70,120,.1)}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden;transition:background .3s,color .3s;font-size:15px}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* ═══ HEADER ═══ */
+.hdr{position:sticky;top:0;z-index:200;background:rgba(10,10,10,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+[data-theme] .hdr{background:rgba(255,255,255,.95)}
+[data-theme="green"] .hdr{background:rgba(240,244,238,.95)}
+[data-theme="warm"] .hdr{background:rgba(253,246,227,.95)}
+[data-theme="blue"] .hdr{background:rgba(240,244,248,.95)}
+.hdr-inner{max-width:860px;margin:0 auto;padding:0 16px;height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;flex-shrink:0}
+.logo em{color:var(--accent);font-style:normal}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.hdr-stats{display:flex;gap:14px;align-items:center}
+.hstat{text-align:center}.hstat-n{font-size:15px;font-weight:600;font-family:'JetBrains Mono',monospace;line-height:1}.hstat-l{font-size:10px;color:var(--text3);margin-top:1px}
+.streak{display:flex;align-items:center;gap:4px;padding:4px 10px;background:rgba(232,89,60,.1);border:1px solid rgba(232,89,60,.2);border-radius:20px;font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--accent)}
+.user-btn{width:32px;height:32px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+
+/* ═══ THEME BAR ═══ */
+.theme-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:6px 16px}
+.theme-bar-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.theme-label{font-size:11px;color:var(--text3);white-space:nowrap}
+.theme-dots{display:flex;gap:6px}
+.tdot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s;position:relative}
+.tdot:hover{transform:scale(1.15)}.tdot.active{border-color:var(--accent);transform:scale(1.15)}
+.tdot.active::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.5)}
+.tdot-dark{background:linear-gradient(135deg,#0a0a0a,#2a2a2a)}.tdot-white{background:linear-gradient(135deg,#fff,#e8e8e8);border-color:rgba(0,0,0,.15)!important}
+.tdot-green{background:linear-gradient(135deg,#e8ede5,#cdd8c8)}.tdot-warm{background:linear-gradient(135deg,#fdf6e3,#e8d8b0)}.tdot-blue{background:linear-gradient(135deg,#f0f4f8,#c0d0e2)}
+.font-wrap{display:flex;align-items:center;gap:5px;margin-left:auto}
+.font-btn{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;color:var(--text2);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:inherit}
+.font-btn:hover{border-color:var(--accent);color:var(--accent)}
+.font-disp{font-size:11px;color:var(--text2);font-family:'JetBrains Mono',monospace;min-width:24px;text-align:center}
+
+/* ═══ NAV ═══ */
+.nav{background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-inner{max-width:860px;margin:0 auto;display:flex;padding:0 8px}
+.ntab{padding:12px 13px;font-size:12px;font-weight:500;border:none;background:none;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;font-family:inherit;display:flex;align-items:center;gap:4px}
+.ntab.active{color:var(--accent);border-bottom-color:var(--accent)}.ntab:hover:not(.active){color:var(--text2)}
+.badge{background:var(--red);color:#fff;font-size:9px;padding:1px 5px;border-radius:8px;font-family:'JetBrains Mono',monospace}
+
+/* ═══ LAYOUT ═══ */
+.main{max-width:860px;margin:0 auto;padding:16px 16px 100px}
+.view{display:none}.view.active{display:block;animation:fadeUp .25s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px}.card+.card{margin-top:12px}
+.sec-title{font-size:12px;font-weight:500;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.sec-title::before{content:'';width:3px;height:12px;background:var(--accent);border-radius:2px;flex-shrink:0}
+
+/* ═══ LOGIN MODAL ═══ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:18px;padding:28px 24px;width:100%;max-width:360px}
+.modal-title{font-size:18px;font-weight:600;font-family:'Noto Serif SC',serif;margin-bottom:6px;text-align:center}
+.modal-sub{font-size:13px;color:var(--text2);text-align:center;margin-bottom:24px;line-height:1.6}
+.inp-group{margin-bottom:14px}
+.inp-label{font-size:12px;color:var(--text2);margin-bottom:6px;display:block}
+.inp{width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;font-size:15px;color:var(--text);outline:none;font-family:inherit;transition:border-color .2s}
+.inp:focus{border-color:var(--accent)}
+.inp-row{display:flex;gap:8px}
+.inp-row .inp{flex:1}
+.code-btn{padding:11px 14px;background:var(--accent);color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;white-space:nowrap;font-family:inherit;flex-shrink:0}
+.code-btn:disabled{opacity:.5;cursor:default}
+.btn-full{width:100%;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-full:hover{background:#d44a2e}.btn-full:active{transform:scale(.98)}
+.modal-skip{text-align:center;margin-top:14px;font-size:12px;color:var(--text3);cursor:pointer}
+.modal-skip:hover{color:var(--text2)}
+
+/* ═══ SUBJECT TABS ═══ */
+.subj-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}
+.sbtn{padding:9px 4px 7px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);cursor:pointer;font-size:11px;color:var(--text2);text-align:center;transition:all .2s;font-family:inherit}
+.sbtn .si{font-size:17px;display:block;margin-bottom:3px}.sbtn:hover{border-color:var(--border2);color:var(--text)}
+.sbtn.active{color:#fff;border-color:transparent}
+.sbtn.sc.active{background:#D85A30}.sbtn.sm.active{background:#7F77DD}.sbtn.se.active{background:#3A8CDD}
+.sbtn.sp.active{background:#1DA87A}.sbtn.sh.active{background:#6BA81A}.sbtn.sg.active{background:#C4861E}
+
+/* ═══ MODE GRID ═══ */
+.mode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.mbtn{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:11px 6px;cursor:pointer;text-align:center;transition:all .2s}
+.mbtn:hover{border-color:var(--border2)}.mbtn.active{border-color:var(--accent);background:rgba(232,89,60,.07)}
+.mbtn .mi{font-size:18px;margin-bottom:4px}.mbtn .mt{font-size:11px;font-weight:500;color:var(--text)}.mbtn .md{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* ═══ QUESTION CARD ═══ */
+.qcard{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:12px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.qtags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500;white-space:nowrap}
+.tc{background:rgba(216,90,48,.15);color:#f0997b}.tm{background:rgba(127,119,221,.15);color:#afa9ec}
+.te{background:rgba(58,140,221,.15);color:#85b7eb}.tp{background:rgba(29,168,122,.15);color:#5dcaa5}
+.th-tag{background:rgba(107,168,26,.15);color:#97c459}.tg{background:rgba(196,134,30,.15);color:#ef9f27}
+.td-easy{background:rgba(34,169,122,.1);color:#5dcaa5}.td-mid{background:rgba(242,166,35,.1);color:#ef9f27}.td-hard{background:rgba(224,69,69,.1);color:#f09595}
+.ttopic{background:var(--bg4);color:var(--text3)}.ttype{background:rgba(139,127,232,.15);color:#afa9ec}
+.qnum{font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:8px}
+.prog-wrap{margin-bottom:16px}.prog-info{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:5px}
+.prog-bar{height:3px;background:var(--bg5);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transition:width .5s ease}
+.passage{background:var(--bg3);border-left:3px solid var(--border2);border-radius:0 6px 6px 0;padding:12px 14px;margin-bottom:14px;font-size:15px;line-height:1.9;color:var(--text2);max-height:160px;overflow-y:auto}
+.qtext{font-size:16px;line-height:2.1;margin-bottom:18px;white-space:pre-wrap;color:var(--text)}
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.opt{padding:14px 16px;border:1px solid var(--border);border-radius:9px;cursor:pointer;display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.7;color:var(--text);transition:all .15s;background:var(--bg3)}
+.opt:hover:not(.disabled){border-color:rgba(232,89,60,.4);background:rgba(232,89,60,.05)}
+.opt.selected{border-color:var(--blue);background:rgba(64,144,221,.08)}
+.opt.correct{border-color:var(--green)!important;background:rgba(34,169,122,.1)!important}
+.opt.wrong{border-color:var(--red)!important;background:rgba(224,69,69,.07)!important}
+.opt.disabled{cursor:default}
+.olabel{font-weight:600;min-width:20px;font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:1px;flex-shrink:0}
+/* FILL INPUT */
+.fill-wrap{margin-bottom:18px}
+.fill-inp{width:100%;padding:14px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;font-size:16px;color:var(--text);outline:none;font-family:inherit;transition:border-color .2s}
+.fill-inp:focus{border-color:var(--accent)}
+.fill-inp.correct-fill{border-color:var(--green);background:rgba(34,169,122,.1)}
+.fill-inp.wrong-fill{border-color:var(--red);background:rgba(224,69,69,.07)}
+/* JUDGE BTNS */
+.judge-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.jbtn{padding:14px;border:1px solid var(--border);border-radius:9px;cursor:pointer;font-size:16px;font-weight:500;text-align:center;transition:all .15s;background:var(--bg3);font-family:inherit;color:var(--text)}
+.jbtn:hover:not(.disabled){border-color:var(--accent)}.jbtn.sel-t{border-color:var(--green);background:rgba(34,169,122,.1)}
+.jbtn.sel-f{border-color:var(--red);background:rgba(224,69,69,.08)}
+/* SHORT ANSWER */
+.short-wrap{margin-bottom:18px}
+.short-inp{width:100%;padding:14px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;font-size:15px;color:var(--text);outline:none;font-family:inherit;resize:vertical;min-height:100px;transition:border-color .2s;line-height:1.8}
+.short-inp:focus{border-color:var(--accent)}
+/* BUTTONS */
+.btn-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{padding:11px 22px;border-radius:9px;border:none;cursor:pointer;font-size:14px;font-weight:500;transition:all .15s;font-family:inherit;white-space:nowrap}
+.btn:active{transform:scale(.97)}.btn-p{background:var(--accent);color:#fff}.btn-p:hover{background:#d44a2e}
+.btn-g{background:var(--bg3);color:var(--text2);border:1px solid var(--border)}.btn-g:hover{border-color:var(--border2);color:var(--text)}
+.btn-skip{font-size:11px;color:var(--text3);background:none;border:none;cursor:pointer;padding:4px 8px;font-family:inherit;margin-left:auto}.btn-skip:hover{color:var(--text2)}
+.btn-sm{padding:7px 14px;font-size:12px}
+/* AI ANALYSIS */
+.abox{display:none;margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--border2)}
+.abox.show{display:block;animation:fadeUp .3s ease}
+.abox-hdr{padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.abox-hdr.correct{background:rgba(34,169,122,.12)}.abox-hdr.wrong{background:rgba(224,69,69,.1)}
+.abox-hl{font-size:14px;font-weight:600}
+.abox-body{padding:16px;background:var(--bg3);display:flex;flex-direction:column;gap:14px}
+.asec{background:var(--bg4);border-radius:10px;padding:13px 14px}
+.asec-title{font-size:11px;font-weight:600;color:var(--accent);margin-bottom:8px;letter-spacing:.5px}
+.asec-content{font-size:15px;line-height:1.9;color:var(--text);white-space:pre-wrap}
+.steps-list{display:flex;flex-direction:column;gap:10px}
+.step-item{display:flex;gap:10px;align-items:flex-start}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-title{font-size:12px;font-weight:500;color:var(--accent2);margin-bottom:3px}
+.step-text{font-size:15px;line-height:1.8;color:var(--text)}
+.step-formula{margin-top:6px;padding:8px 12px;background:var(--bg5);border-radius:6px;text-align:center}
+.tip-hl{background:rgba(64,144,221,.08);border:1px solid rgba(64,144,221,.15);border-radius:8px;padding:10px 14px;font-size:14px;color:#85b7eb;line-height:1.7}
+.enc-text{font-size:13px;color:var(--green);line-height:1.6;font-style:italic}
+.aiload{display:none;align-items:center;gap:10px;padding:14px 0;color:var(--text3);font-size:12px}
+.aiload.show{display:flex}
+.dots{display:flex;gap:4px}.dot{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:pulse 1.2s ease-in-out infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,80%,100%{transform:scale(.5);opacity:.3}40%{transform:scale(1);opacity:1}}
+.aigen-bar{display:none;align-items:center;gap:8px;padding:9px 14px;background:rgba(139,127,232,.08);border:1px solid rgba(139,127,232,.15);border-radius:9px;font-size:12px;color:#afa9ec;margin-bottom:12px}
+.aigen-bar.show{display:flex}
+
+/* ═══ WRONG BOOK ═══ */
+.wrong-empty{text-align:center;padding:40px 20px;color:var(--text3)}
+.wrong-list{display:flex;flex-direction:column;gap:10px}
+.wrong-item{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all .2s}
+.wrong-item:hover{border-color:var(--border2)}
+.wi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.wi-topic{font-size:13px;font-weight:500;flex:1;line-height:1.5}
+.wi-count{font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;background:var(--bg4);padding:2px 7px;border-radius:6px}
+.wi-text{font-size:12px;color:var(--text2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wi-footer{display:flex;gap:6px;margin-top:8px}
+.wi-mastered{border-color:var(--green)!important;opacity:.6}
+.mastered-badge{font-size:10px;color:var(--green);font-weight:500}
+
+/* ═══ ENGLISH SPECIAL ═══ */
+.word-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;margin-bottom:12px}
+.word-en{font-size:32px;font-weight:700;letter-spacing:1px;margin-bottom:8px;font-family:'JetBrains Mono',monospace}
+.word-phonetic{font-size:14px;color:var(--text3);margin-bottom:16px}
+.word-reveal{margin-top:16px}
+.word-cn{font-size:20px;font-weight:500;color:var(--accent);margin-bottom:8px}
+.word-example{font-size:13px;color:var(--text2);line-height:1.8;font-style:italic}
+.word-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.wa-btn{padding:10px;border-radius:9px;border:none;cursor:pointer;font-size:12px;font-weight:500;font-family:inherit;transition:all .15s}
+.wa-know{background:rgba(34,169,122,.15);color:var(--green)}.wa-unsure{background:rgba(242,166,35,.15);color:var(--accent2)}.wa-dontknow{background:rgba(224,69,69,.1);color:var(--red)}
+
+.writing-area{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px}
+.writing-prompt{font-size:14px;line-height:1.8;color:var(--text2);padding:12px 14px;background:var(--bg3);border-radius:9px;margin-bottom:14px}
+.writing-inp{width:100%;min-height:200px;padding:14px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;font-size:15px;color:var(--text);outline:none;font-family:inherit;resize:vertical;line-height:1.9}
+.writing-inp:focus{border-color:var(--accent)}
+.word-count{font-size:11px;color:var(--text3);margin-top:6px;text-align:right;font-family:'JetBrains Mono',monospace}
+
+/* ═══ KNOWLEDGE MAP ═══ */
+.kmap-subj{margin-bottom:16px}
+.kmap-subj-title{font-size:13px;font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.kmap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kmap-item{padding:9px 10px;border-radius:8px;border:1px solid var(--border);font-size:11px;line-height:1.5;cursor:pointer;transition:all .2s}
+.kmap-item:hover{border-color:var(--border2)}
+.kmap-name{font-weight:500;margin-bottom:3px}
+.kmap-bar{height:3px;border-radius:2px;margin-bottom:3px;overflow:hidden}
+.kmap-fill{height:100%;border-radius:2px;transition:width .8s}
+.kmap-pct{font-size:10px;color:var(--text3)}
+.km-master{border-color:rgba(34,169,122,.3)!important;background:rgba(34,169,122,.05)}
+.km-weak{border-color:rgba(224,69,69,.3)!important;background:rgba(224,69,69,.04)}
+.km-mid{border-color:rgba(242,166,35,.3)!important;background:rgba(242,166,35,.04)}
+
+/* ═══ REPORT ═══ */
+.report-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px}
+.report-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.report-title{font-size:16px;font-weight:600;font-family:'Noto Serif SC',serif}
+.report-date{font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace}
+.report-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.rs{background:var(--bg3);border-radius:9px;padding:12px;text-align:center}
+.rs-n{font-size:20px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.rs-l{font-size:11px;color:var(--text3);margin-top:2px}
+.trend-row{display:flex;gap:4px;align-items:flex-end;height:50px;margin-bottom:6px}
+.trend-bar{flex:1;background:var(--accent);border-radius:3px 3px 0 0;opacity:.6;transition:height .5s ease;min-height:4px}
+.trend-labels{display:flex;gap:4px;font-size:9px;color:var(--text3);justify-content:space-around}
+.export-btns{display:flex;gap:8px;flex-wrap:wrap}
+.exp-btn{padding:9px 18px;border-radius:9px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:13px;color:var(--text2);transition:all .2s;font-family:inherit;display:flex;align-items:center;gap:6px}
+.exp-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══ DASHBOARD ═══ */
+.dash-banner{background:linear-gradient(135deg,rgba(232,89,60,.15),rgba(242,166,35,.08));border:1px solid rgba(232,89,60,.18);border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:12px}
+.db-streak .label{font-size:11px;color:var(--text3);margin-bottom:4px}
+.db-streak .num{font-size:42px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--accent);line-height:1}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.s3{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.s3-n{font-size:22px;font-weight:700;font-family:'JetBrains Mono',monospace}.s3-l{font-size:11px;color:var(--text3);margin-top:3px}
+.subj-bars{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+.sbar-row{margin-bottom:11px}.sbar-row:last-child{margin-bottom:0}
+.sbar-info{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;color:var(--text2)}
+.sbar-track{height:5px;background:var(--bg5);border-radius:3px;overflow:hidden}
+.sbar-fill{height:100%;border-radius:3px;transition:width 1s ease}
+
+/* ═══ DAILY PLAN ═══ */
+.plan-today{background:linear-gradient(135deg,rgba(64,144,221,.1),rgba(139,127,232,.08));border:1px solid rgba(64,144,221,.2);border-radius:14px;padding:16px;margin-bottom:12px}
+.plan-date{font-size:11px;color:var(--text3);margin-bottom:8px;font-family:'JetBrains Mono',monospace}
+.plan-tasks{display:flex;flex-direction:column;gap:8px}
+.plan-task{display:flex;gap:10px;align-items:center;font-size:13px;padding:9px 12px;background:var(--bg2);border-radius:9px;border:1px solid var(--border)}
+.plan-check{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border2);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .2s}
+.plan-check.done{background:var(--green);border-color:var(--green);color:#fff}
+.plan-task-text{flex:1}.plan-task.done-task .plan-task-text{text-decoration:line-through;color:var(--text3)}
+
+/* ═══ EXAM ═══ */
+.exam-hdr{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.exam-timer{font-size:20px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent2)}
+.exam-timer.urgent{color:var(--red);animation:pulse2 .5s ease infinite}
+@keyframes pulse2{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* ═══ STREAK POP ═══ */
+.streak-pop{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:9px 22px;border-radius:22px;font-size:13px;font-weight:500;z-index:999;pointer-events:none;animation:popIn .3s ease,fadeOut .4s ease 1.8s forwards;white-space:nowrap}
+@keyframes popIn{from{transform:translateX(-50%) scale(.7);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes fadeOut{to{opacity:0;transform:translateX(-50%) translateY(-12px)}}
+
+/* ═══ INSTALL BAR ═══ */
+.install-bar{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:100;font-size:12px}
+.install-bar.show{display:flex}
+.ib-btn{padding:7px 16px;background:var(--accent);color:#fff;border:none;border-radius:20px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0}
+.ib-x{background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px;padding:4px;flex-shrink:0}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:480px){.subj-grid{gap:4px}.sbtn{padding:7px 2px 5px;font-size:10px}.sbtn .si{font-size:15px}.mode-grid{grid-template-columns:repeat(2,1fr)}.kmap-grid{grid-template-columns:1fr 1fr}.report-stats{grid-template-columns:repeat(2,1fr)}.main{padding:12px 12px 100px}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <div class="modal-title">👋 欢迎使用突破高考</div>
+    <div class="modal-sub">登录后学习记录云端保存<br>换设备也不会丢失进度</div>
+    <div class="inp-group">
+      <label class="inp-label">手机号</label>
+      <input class="inp" id="login-phone" type="tel" maxlength="11" placeholder="请输入手机号">
+    </div>
+    <div class="inp-group">
+      <label class="inp-label">验证码</label>
+      <div class="inp-row">
+        <input class="inp" id="login-code" type="text" maxlength="6" placeholder="6位验证码">
+        <button class="code-btn" id="code-btn" onclick="sendCode()">获取验证码</button>
+      </div>
+    </div>
+    <div class="inp-group">
+      <label class="inp-label">昵称（可选）</label>
+      <input class="inp" id="login-name" type="text" maxlength="10" placeholder="给自己起个名字">
+    </div>
+    <button class="btn-full" onclick="doLogin()">登录 / 注册</button>
+    <div class="modal-skip" onclick="skipLogin()">暂不登录，继续使用（数据存本地）</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="logo">突破<em>高考</em><span style="font-size:10px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-left:6px">V4</span></div>
+    <div class="hdr-right">
+      <div class="hdr-stats">
+        <div class="hstat"><div class="hstat-n" style="color:var(--green)" id="h-c">0</div><div class="hstat-l">答对</div></div>
+        <div class="hstat"><div class="hstat-n" style="color:var(--red)" id="h-w">0</div><div class="hstat-l">答错</div></div>
+        <div class="hstat"><div class="hstat-n" id="h-r">—</div><div class="hstat-l">正确率</div></div>
+        <div class="streak">🔥<span id="h-s">0</span></div>
+      </div>
+      <div class="user-btn" id="user-btn" onclick="showUserPanel()" title="用户中心">👤</div>
+    </div>
+  </div>
+</div>
+
+<!-- THEME BAR -->
+<div class="theme-bar">
+  <div class="theme-bar-inner">
+    <span class="theme-label">主题</span>
+    <div class="theme-dots">
+      <div class="tdot tdot-dark active" title="夜间黑" onclick="setTheme('dark',this)"></div>
+      <div class="tdot tdot-white" title="纯白" onclick="setTheme('white',this)"></div>
+      <div class="tdot tdot-green" title="护眼绿" onclick="setTheme('green',this)"></div>
+      <div class="tdot tdot-warm" title="暖米色" onclick="setTheme('warm',this)"></div>
+      <div class="tdot tdot-blue" title="蓝灰" onclick="setTheme('blue',this)"></div>
+    </div>
+    <div class="font-wrap">
+      <span class="theme-label">字号</span>
+      <button class="font-btn" onclick="changeFontSize(-1)">A−</button>
+      <span class="font-disp" id="font-disp">中</span>
+      <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="ntab active" onclick="gotoView('practice',this)">🎯 刷题</button>
+    <button class="ntab" onclick="gotoView('wrongbook',this)">📕 错题本 <span class="badge" id="wrong-badge" style="display:none">0</span></button>
+    <button class="ntab" onclick="gotoView('english',this)">🔤 英语专项</button>
+    <button class="ntab" onclick="gotoView('kmap',this)">🗺️ 知识地图</button>
+    <button class="ntab" onclick="gotoView('diagnosis',this)">🔍 AI诊断</button>
+    <button class="ntab" onclick="gotoView('exam',this)">📝 试卷</button>
+    <button class="ntab" onclick="gotoView('report',this)">📊 报告</button>
+    <button class="ntab" onclick="gotoView('dashboard',this)">📈 成长</button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ══ PRACTICE ══ -->
+<div class="view active" id="view-practice">
+  <div class="subj-grid">
+    <button class="sbtn sc active" onclick="setSubject('chinese',this)"><span class="si">📖</span>语文</button>
+    <button class="sbtn sm" onclick="setSubject('math',this)"><span class="si">📐</span>数学</button>
+    <button class="sbtn se" onclick="setSubject('english',this)"><span class="si">🔤</span>英语</button>
+    <button class="sbtn sp" onclick="setSubject('physics',this)"><span class="si">⚛️</span>物理</button>
+    <button class="sbtn sh" onclick="setSubject('chemistry',this)"><span class="si">🧪</span>化学</button>
+    <button class="sbtn sg" onclick="setSubject('geography',this)"><span class="si">🌍</span>地理</button>
+  </div>
+  <div class="mode-grid">
+    <div class="mbtn active" onclick="setMode('learn',this)"><div class="mi">📖</div><div class="mt">基础巩固</div><div class="md">从简单开始</div></div>
+    <div class="mbtn" onclick="setMode('weak',this)"><div class="mi">🎯</div><div class="mt">专项突破</div><div class="md">攻克薄弱点</div></div>
+    <div class="mbtn" onclick="setMode('gaokao',this)"><div class="mi">🏆</div><div class="mt">高考真题</div><div class="md">历年真题</div></div>
+    <div class="mbtn" onclick="setMode('wrong',this)"><div class="mi">🔁</div><div class="mt">错题复习</div><div class="md">间隔重复</div></div>
+  </div>
+  <div class="aigen-bar" id="aigen-bar">
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <span>AI正在生成新题目...</span>
+  </div>
+  <div class="qcard">
+    <div class="qmeta">
+      <div class="qtags">
+        <span class="tag tc" id="tag-s">📖 语文</span>
+        <span class="tag td-easy" id="tag-d">基础</span>
+        <span class="tag ttype" id="tag-type">选择题</span>
+        <span class="tag ttopic" id="tag-t">现代文阅读</span>
+      </div>
+      <div class="qnum"><span id="qnum">第1题</span><button class="btn-skip" onclick="skipQ()">换一题</button></div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-info"><span>本轮进度</span><span id="prog-t">0 / 10</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-f" style="width:0%"></div></div>
+    </div>
+    <div id="passage" class="passage" style="display:none"></div>
+    <div class="qtext" id="qtext">加载中...</div>
+    <!-- 选择题选项 -->
+    <div class="opts" id="opts"></div>
+    <!-- 填空题 -->
+    <div class="fill-wrap" id="fill-wrap" style="display:none">
+      <input class="fill-inp" id="fill-inp" placeholder="请在此填写答案..." autocomplete="off">
+    </div>
+    <!-- 判断题 -->
+    <div class="judge-wrap" id="judge-wrap" style="display:none">
+      <button class="jbtn" id="jbtn-t" onclick="selectJudge(true)">✓ 正确</button>
+      <button class="jbtn" id="jbtn-f" onclick="selectJudge(false)">✗ 错误</button>
+    </div>
+    <!-- 简答题 -->
+    <div class="short-wrap" id="short-wrap" style="display:none">
+      <textarea class="short-inp" id="short-inp" placeholder="请在此写出你的答案...（简答题由AI评分）"></textarea>
+      <div class="word-count" id="word-count">0 字</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-p" id="btn-sub" onclick="submitAns()">提交答案</button>
+      <button class="btn btn-g" id="btn-next" style="display:none" onclick="nextQ()">下一题 →</button>
+    </div>
+    <div class="aiload" id="aiload">
+      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <span id="load-txt">AI正在解析...</span>
+    </div>
+    <div class="abox" id="abox">
+      <div class="abox-hdr" id="abox-hdr"><span class="abox-hl" id="abox-hl"></span></div>
+      <div class="abox-body" id="abox-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WRONG BOOK ══ -->
+<div class="view" id="view-wrongbook">
+  <div class="card" style="margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div><div style="font-size:14px;font-weight:500;margin-bottom:3px">错题本</div><div style="font-size:12px;color:var(--text3)">错答自动记录 · 连对3次自动移除 · 间隔重复科学复习</div></div>
+      <button class="btn btn-p btn-sm" onclick="startWrongPractice()">开始错题复习</button>
+    </div>
+  </div>
+  <div id="wrongbook-content"></div>
+</div>
+
+<!-- ══ ENGLISH SPECIAL ══ -->
+<div class="view" id="view-english">
+  <div class="mode-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="mbtn active" id="eng-tab-word" onclick="setEngTab('word',this)"><div class="mi">📖</div><div class="mt">单词记忆</div><div class="md">高考3500词</div></div>
+    <div class="mbtn" id="eng-tab-write" onclick="setEngTab('write',this)"><div class="mi">✍️</div><div class="mt">写作练习</div><div class="md">AI批改评分</div></div>
+    <div class="mbtn" id="eng-tab-grammar" onclick="setEngTab('grammar',this)"><div class="mi">📋</div><div class="mt">语法手册</div><div class="md">快速查阅</div></div>
+  </div>
+  <!-- 单词记忆 -->
+  <div id="eng-word-panel">
+    <div class="word-card">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:12px;font-family:'JetBrains Mono',monospace" id="word-progress">单词 1 / 20</div>
+      <div class="word-en" id="word-en">abandon</div>
+      <div class="word-phonetic" id="word-phonetic">/əˈbændən/</div>
+      <button class="btn btn-g btn-sm" onclick="toggleWordReveal()" style="margin:0 auto" id="reveal-btn">显示释义</button>
+      <div class="word-reveal" id="word-reveal" style="display:none">
+        <div class="word-cn" id="word-cn">v. 放弃；遗弃；抛弃</div>
+        <div class="word-example" id="word-example">"He abandoned his dream for the sake of his family."<br>他为了家人放弃了自己的梦想。</div>
+      </div>
+    </div>
+    <div class="word-actions">
+      <button class="wa-btn wa-dontknow" onclick="wordResult('dontknow')">😅 不认识</button>
+      <button class="wa-btn wa-unsure" onclick="wordResult('unsure')">🤔 模糊</button>
+      <button class="wa-btn wa-know" onclick="wordResult('know')">✅ 认识</button>
+    </div>
+    <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--text3)">今日已学 <span id="word-today" style="color:var(--accent);font-weight:500;font-family:'JetBrains Mono',monospace">0</span> 个单词</div>
+  </div>
+  <!-- 写作练习 -->
+  <div id="eng-write-panel" style="display:none">
+    <div class="writing-area">
+      <div class="sec-title">今日写作题目</div>
+      <div class="writing-prompt" id="writing-prompt">加载中...</div>
+      <textarea class="writing-inp" id="writing-inp" placeholder="请在此写下你的英语作文（建议100-150词）..." oninput="updateWordCount()"></textarea>
+      <div class="word-count" id="writing-word-count">0 词</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-p" onclick="submitWriting()">提交AI批改</button>
+      <button class="btn btn-g" onclick="loadNewWritingPrompt()">换题</button>
+    </div>
+    <div class="aiload" id="writing-loader" style="margin-top:12px">
+      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <span>AI正在批改中...</span>
+    </div>
+    <div id="writing-result" style="display:none;margin-top:12px" class="card"></div>
+  </div>
+  <!-- 语法手册 -->
+  <div id="eng-grammar-panel" style="display:none">
+    <div class="card">
+      <div class="sec-title">高考英语语法要点速查</div>
+      <div id="grammar-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ KNOWLEDGE MAP ══ -->
+<div class="view" id="view-kmap">
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-size:14px;font-weight:500;margin-bottom:4px">知识点掌握地图</div>
+    <div style="font-size:12px;color:var(--text3);display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:rgba(34,169,122,.4);display:inline-block"></span>已掌握（≥70%）</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:rgba(242,166,35,.4);display:inline-block"></span>一般（40-70%）</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:rgba(224,69,69,.35);display:inline-block"></span>薄弱（&lt;40%）</span>
+    </div>
+  </div>
+  <div id="kmap-content"></div>
+</div>
+
+<!-- ══ DIAGNOSIS ══ -->
+<div class="view" id="view-diagnosis">
+  <div class="card" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div><div style="font-size:14px;font-weight:500;margin-bottom:3px">AI学习诊断</div><div style="font-size:12px;color:var(--text3)">基于答题记录，AI分析薄弱点并制定学习计划</div></div>
+    <button class="btn btn-p btn-sm" onclick="runDiagnosis()">重新分析</button>
+  </div>
+  <div id="diag-content"><div style="text-align:center;padding:30px;color:var(--text3);font-size:13px">答完更多题目后点击"重新分析"获取AI诊断报告</div></div>
+</div>
+
+<!-- ══ EXAM ══ -->
+<div class="view" id="view-exam">
+  <div id="exam-start">
+    <div class="card" style="text-align:center;padding:28px">
+      <div style="font-size:40px;margin-bottom:14px">📝</div>
+      <div style="font-size:20px;font-weight:700;font-family:'Noto Serif SC',serif;margin-bottom:8px">高考冲刺模拟试卷</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:20px">AI实时生成 · 贴近新高考I卷 · 限时30分钟 · 交卷出完整分析报告</div>
+      <div class="mode-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px">
+        <div class="mbtn" onclick="selExamMode(this,'主科')"><div class="mi">📚</div><div class="mt">主科</div><div class="md">语数英</div></div>
+        <div class="mbtn" onclick="selExamMode(this,'理综')"><div class="mi">🔬</div><div class="mt">理综</div><div class="md">物化地</div></div>
+        <div class="mbtn active" onclick="selExamMode(this,'六科')"><div class="mi">🎯</div><div class="mt">六科</div><div class="md">全面冲刺</div></div>
+      </div>
+      <button class="btn btn-p" style="width:100%;padding:13px;font-size:15px" id="exam-start-btn" onclick="startExam()">开始生成试卷</button>
+    </div>
+  </div>
+  <div id="exam-active" style="display:none">
+    <div class="exam-hdr">
+      <div><div style="font-size:11px;color:var(--text3);margin-bottom:3px">剩余时间</div><div class="exam-timer" id="exam-timer">30:00</div></div>
+      <div style="text-align:center"><div style="font-size:11px;color:var(--text3);margin-bottom:3px">答题进度</div><div style="font-size:14px;font-weight:500" id="exam-prog">0/18</div></div>
+      <button class="btn btn-p btn-sm" onclick="submitExam()">交卷</button>
+    </div>
+    <div id="exam-qlist"></div>
+    <div style="margin-top:16px;text-align:center"><button class="btn btn-p" style="padding:12px 40px" onclick="submitExam()">提交试卷</button></div>
+  </div>
+  <div id="exam-result" style="display:none"></div>
+</div>
+
+<!-- ══ REPORT ══ -->
+<div class="view" id="view-report">
+  <div class="report-card">
+    <div class="report-header">
+      <div><div class="report-title">📊 学习报告</div><div class="report-date" id="report-date"></div></div>
+      <div class="export-btns">
+        <button class="exp-btn" onclick="exportReport('pdf')">📄 导出PDF</button>
+        <button class="exp-btn" onclick="exportReport('txt')">📝 导出文本</button>
+      </div>
+    </div>
+    <div class="report-stats" id="report-stats"></div>
+    <div class="sec-title">正确率趋势（近7天）</div>
+    <div class="trend-row" id="trend-bars"></div>
+    <div class="trend-labels" id="trend-labels"></div>
+  </div>
+  <div class="report-card">
+    <div class="sec-title">各科知识点分析</div>
+    <div id="report-kp"></div>
+  </div>
+  <div class="report-card">
+    <div class="sec-title">🤖 AI个性化建议</div>
+    <div id="report-advice" style="font-size:14px;line-height:1.9;color:var(--text)"></div>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD ══ -->
+<div class="view" id="view-dashboard">
+  <div class="plan-today">
+    <div class="plan-date" id="plan-date"></div>
+    <div style="font-size:13px;font-weight:500;margin-bottom:10px;color:var(--blue)">📅 今日学习任务</div>
+    <div class="plan-tasks" id="plan-tasks"></div>
+  </div>
+  <div class="dash-banner">
+    <div class="db-streak"><div class="label">🔥 连续答对</div><div class="num" id="db-s">0</div></div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.8;text-align:right" id="db-right">继续答题<br>AI全程记录成长</div>
+  </div>
+  <div class="stat3">
+    <div class="s3"><div class="s3-n" style="color:var(--green)" id="db-c">0</div><div class="s3-l">累计答对</div></div>
+    <div class="s3"><div class="s3-n" style="color:var(--red)" id="db-w">0</div><div class="s3-l">待复习</div></div>
+    <div class="s3"><div class="s3-n" id="db-r">—</div><div class="s3-l">正确率</div></div>
+  </div>
+  <div class="subj-bars">
+    <div class="sec-title">六科掌握进度</div>
+    <div id="subj-bars"></div>
+  </div>
+  <div class="card"><div class="sec-title">🤖 AI个性化建议</div><div id="ai-advice" style="font-size:14px;line-height:1.9;color:var(--text)"></div></div>
+</div>
+
+</div><!-- /main -->
+
+<div class="install-bar" id="install-bar">
+  <div style="font-size:12px;color:var(--text2)"><strong style="color:var(--text)">添加到桌面</strong>，随时随地刷题</div>
+  <button class="ib-btn" id="ib-btn">安装</button>
+  <button class="ib-x" onclick="dismissInstall()">✕</button>
+</div>
+
+<script>
+const INLINE_QUESTIONS={"chinese":[{"id":"chi_001","subject":"chinese","type":"choice","topic":"文言文实词","difficulty":"基础","source":"高考","text":"下列加点字解释正确的是（①学而时习之习温习 ②省吾身省反省 ③温故知新故故事 ④知之为知之知知识）","options":["A. ①②正确","B. ②③正确","C. ③④正确","D. ①④正确"],"answer":0,"analysis":"①习=温习✓ ②省=反省✓ ③故是旧知识不是故事× ④第一个知=知道×","tip":"🔑 文言实词结合语境，切忌望文生义","knowledgePoints":["文言实词","论语"]},{"id":"chi_002","subject":"chinese","type":"choice","topic":"诗歌鉴赏","difficulty":"进阶","source":"高考","text":"对杜甫登高中万里悲秋常作客百年多病独登台赏析不正确的是","options":["A. 此联情景交融表达悲秋之情","B. 百年指年老多病点明身体状况","C. 万里指离家远常作客写漂泊","D. 此联含八重悲情艺术成就极高"],"answer":0,"analysis":"此联是直抒胸臆，不是情景交融。情景交融是前两句风急天高猿啸哀。","tip":"🔑 情景交融需有景物描写；直抒胸臆直接表达情感","knowledgePoints":["诗歌鉴赏","杜甫"]},{"id":"chi_003","subject":"chinese","type":"choice","topic":"现代文阅读","difficulty":"基础","source":"高考","text":"文段：文化是民族的精神和灵魂，是国家发展和民族振兴的强大力量。中华文化历经数千年发展积累了丰富思想遗产。在全球化背景下，如何传承中华文化是重要课题。下列理解不正确的是","options":["A. 文化对国家发展有重要作用","B. 中华文化在数千年中积累形成","C. 全球化背景下传统文化传承是重要课题","D. 中华传统文化已完全融入现代社会"],"answer":3,"analysis":"D错：原文说如何传承说明还未完成，已完全融入是无中生有。","tip":"🔑 阅读四大陷阱：无中生有、曲解原意、偷换概念、混淆时态","knowledgePoints":["现代文阅读","信息筛选"]},{"id":"chi_004","subject":"chinese","type":"choice","topic":"名著阅读","difficulty":"基础","source":"高考","text":"关于红楼梦说法不正确的是","options":["A. 作者曹雪芹，后四十回高鹗续写","B. 可叹停机德堪怜咏絮才是林黛玉单独判词","C. 贾宝玉出生时口含通灵宝玉","D. 金陵十二钗正册包含王熙凤"],"answer":1,"analysis":"停机德指薛宝钗，咏絮才指林黛玉，这是两人合并判词，不是黛玉单独判词。","tip":"🔑 停机德=宝钗，咏絮才=黛玉，两人合判词","knowledgePoints":["红楼梦","名著阅读"]},{"id":"chi_005","subject":"chinese","type":"choice","topic":"文言虚词","difficulty":"进阶","source":"高考","text":"下列之字用法与其他三项不同的是","options":["A. 学而时习之（代词）","B. 君之病在肌肤（助词的）","C. 送孟浩然之广陵（动词到）","D. 辍耕之垄上（动词到）"],"answer":1,"analysis":"B中之是结构助词的；ACD分别是代词、动词到、动词到。","tip":"🔑 之：①代词 ②助词的 ③动词到 ④取消独立性","knowledgePoints":["文言虚词","之"]},{"id":"chi_006","subject":"chinese","type":"choice","topic":"字形辨析","difficulty":"基础","source":"高考","text":"没有错别字的一组是","options":["A. 戒骄戒燥 再接再厉","B. 食不果腹 墨守成规","C. 出奇至胜 山清水秀","D. 再接再励 坚贞不屈"],"answer":1,"analysis":"B全对。A：戒骄戒躁；C：出奇制胜；D：再接再厉","tip":"🔑 再接再厉、戒骄戒躁、出奇制胜","knowledgePoints":["字形","错别字"]},{"id":"chi_007","subject":"chinese","type":"choice","topic":"修辞手法","difficulty":"基础","source":"高考","text":"使用修辞手法与其他三句不同的是","options":["A. 春天像小姑娘花枝招展的","B. 那景色简直是一幅青绿山水画","C. 红的像火粉的像霞白的像雪","D. 叶子像亭亭的舞女的裙"],"answer":1,"analysis":"B是暗喻用是连接；ACD是明喻用像连接。","tip":"🔑 明喻用像/如，暗喻用是/变成","knowledgePoints":["修辞","比喻"]},{"id":"chi_008","subject":"chinese","type":"fill","topic":"古诗文默写","difficulty":"基础","source":"高考","text":"补全：会当凌绝顶，______。（杜甫望岳）","answer":"一览众山小","analysis":"出自杜甫望岳，表达不怕困难、勇于攀登的雄心壮志。","tip":"🔑 望岳：会当凌绝顶，一览众山小","knowledgePoints":["默写","杜甫"]},{"id":"chi_009","subject":"chinese","type":"fill","topic":"古诗文默写","difficulty":"基础","source":"高考","text":"补全：长风破浪会有时，______。（李白行路难）","answer":"直挂云帆济沧海","analysis":"出自李白行路难，表达乐观自信，相信终能实现理想。","tip":"🔑 行路难：长风破浪会有时，直挂云帆济沧海","knowledgePoints":["默写","李白"]},{"id":"chi_010","subject":"chinese","type":"fill","topic":"古诗文默写","difficulty":"基础","source":"高考","text":"补全岳阳楼记名句：先天下之忧而忧，______。（范仲淹）","answer":"后天下之乐而乐","analysis":"出自范仲淹岳阳楼记，表达忧国忧民的政治抱负。","tip":"🔑 岳阳楼记：先天下之忧而忧，后天下之乐而乐","knowledgePoints":["默写","范仲淹"]},{"id":"chi_011","subject":"chinese","type":"choice","topic":"文学常识","difficulty":"基础","source":"高考","text":"下列说法正确的是","options":["A. 史记是我国第一部编年体通史","B. 诗经分风雅颂三部分","C. 李白被称为诗圣杜甫被称为诗仙","D. 水浒传的作者是罗贯中"],"answer":1,"analysis":"B正确。A错：史记是纪传体；C错：李白诗仙杜甫诗圣；D错：水浒传作者施耐庵","tip":"🔑 史记=纪传体；李白=诗仙；杜甫=诗圣","knowledgePoints":["文学常识"]},{"id":"chi_012","subject":"chinese","type":"choice","topic":"成语运用","difficulty":"进阶","source":"高考","text":"下列成语使用正确的是","options":["A. 他演讲抑扬顿挫，听众如坐春风","B. 这题很简单，他不假思索答出正确答案","C. 老师讲课绘声绘色，同学们感同身受都听懂了","D. 运动会上我校不孚众望取得冠军"],"answer":1,"analysis":"B正确。A：如坐春风指受教化感染不是陶醉；C：感同身受指替人感谢不是身临其境；D：不孚众望是贬义应用不负众望","tip":"🔑 不负众望（褒）不孚众望（贬）","knowledgePoints":["成语","感情色彩"]},{"id":"chi_013","subject":"chinese","type":"choice","topic":"病句辨析","difficulty":"进阶","source":"高考","text":"没有语病的句子是","options":["A. 通过这次活动，使我深受教育","B. 他语文成绩不仅在班里名列前茅，在年级也是佼佼者","C. 能否保持良好心态是高考成功的关键","D. 我们必须认真克服并善于发现工作中的缺点"],"answer":1,"analysis":"B正确。A：主语残缺去掉通过或使；C：两面对一面；D：语序不当应先发现后克服","tip":"🔑 常见病句：主语残缺、搭配不当、语序不当、两面对一面","knowledgePoints":["病句","语法"]},{"id":"chi_014","subject":"chinese","type":"fill","topic":"古诗文默写","difficulty":"基础","source":"高考","text":"补全水调歌头名句：但愿人长久，______。（苏轼）","answer":"千里共婵娟","analysis":"出自苏轼水调歌头，表达对远方亲人的美好祝愿。","tip":"🔑 水调歌头：但愿人长久，千里共婵娟","knowledgePoints":["默写","苏轼"]},{"id":"chi_015","subject":"chinese","type":"judge","topic":"文学常识","difficulty":"基础","source":"高考","text":"判断：荷塘月色、背影的作者是朱自清，故乡的作者是鲁迅。","answer":"正确","analysis":"荷塘月色和背影都是朱自清散文名篇；故乡是鲁迅短篇小说，收录在呐喊中。","tip":"🔑 朱自清：荷塘月色、背影；鲁迅：故乡、孔乙己","knowledgePoints":["文学常识"]},{"id":"chi_016","subject":"chinese","type":"fill","topic":"古诗文默写","difficulty":"基础","source":"高考","text":"补全醉翁亭记名句：醉翁之意不在酒，______。（欧阳修）","answer":"在乎山水之间也","analysis":"出自欧阳修醉翁亭记，意为真正的兴趣在山水之间。","tip":"🔑 醉翁之意不在酒，在乎山水之间也","knowledgePoints":["默写","欧阳修"]},{"id":"chi_017","subject":"chinese","type":"choice","topic":"文言翻译","difficulty":"进阶","source":"高考","text":"翻译学而不思则罔思而不学则殆正确的是","options":["A. 学了不思考就会迷惑，光思考不学习就会危险","B. 学习不认真就会失败，思考不深入就会懈怠","C. 只学不思则无收获，只思不学则精神疲惫","D. 学而不努力则没有收获，思而不学则很危险"],"answer":0,"analysis":"罔=迷惑无所得；殆=危险。A最准确。","tip":"🔑 罔=迷惑；殆=危险","knowledgePoints":["文言翻译","论语"]},{"id":"chi_018","subject":"chinese","type":"choice","topic":"作文立意","difficulty":"进阶","source":"高考","text":"材料呈现站在巨人肩膀上才能看得更远和走自己的路让别人说去两种观点，最佳立意是","options":["A. 做人要自信不理会别人看法","B. 继承与创新并重在传承中超越","C. 要多向他人请教虚心学习","D. 人生要走自己的路不盲从"],"answer":1,"analysis":"B最佳。材料呈现两种观点的辩证关系，立意要辩证统一，不能只取一面。","tip":"🔑 材料呈现矛盾两面→立意要辩证统一","knowledgePoints":["作文立意","辩证思维"]},{"id":"chi_019","subject":"chinese","type":"judge","topic":"诗歌常识","difficulty":"基础","source":"高考","text":"判断：律诗共八句，分首联、颔联、颈联、尾联，其中颔联和颈联必须对仗。","answer":"正确","analysis":"律诗八句四联，颔联颈联必须对仗，首联尾联可对可不对。","tip":"🔑 律诗8句4联；颔联颈联必须对仗","knowledgePoints":["律诗","诗歌常识"]},{"id":"chi_020","subject":"chinese","type":"fill","topic":"古诗文默写","difficulty":"进阶","source":"高考","text":"补全茅屋为秋风所破歌名句：安得广厦千万间，______！（杜甫）","answer":"大庇天下寒士俱欢颜","analysis":"出自杜甫茅屋为秋风所破歌，表达忧国忧民的博大胸怀。","tip":"🔑 安得广厦千万间，大庇天下寒士俱欢颜","knowledgePoints":["默写","杜甫"]},{"id":"chi_021","subject":"chinese","type":"choice","topic":"字音辨析","difficulty":"基础","source":"高考","text":"下列字音完全正确的是","options":["A. 参差cenci、脊梁jiliang、蹊跷qiqiao","B. 自给自足ji、应届ying、咳嗽haisou","C. 强迫qiang、处理chu、着落zhualuo","D. 模样mu、泥淖nao、翘首qiao"],"answer":3,"analysis":"D全对。A：蹊跷=qiqiao；B：咳嗽=kesou；C：着落=zhuoluo","tip":"🔑 易错：蹊跷qiqiao、咳嗽kesou、着落zhuoluo","knowledgePoints":["字音","语言基础"]},{"id":"chi_022","subject":"chinese","type":"choice","topic":"语言运用","difficulty":"进阶","source":"高考","text":"语句衔接最恰当的是：读书是一种享受。___，你会感到心旷神怡。","options":["A. 当你读到妙处时","B. 读书使人快乐","C. 书中有无穷乐趣","D. 因为书是知识海洋"],"answer":0,"analysis":"A主语一致，逻辑连贯，读到妙处对应心旷神怡最自然。","tip":"🔑 句子衔接：主语一致、逻辑连贯、风格统一","knowledgePoints":["语言表达","句子衔接"]},{"id":"chi_023","subject":"chinese","type":"fill","topic":"古诗文默写","difficulty":"基础","source":"高考","text":"补全出师表名句：受任于败军之际，______。（诸葛亮）","answer":"奉命于危难之间","analysis":"出自诸葛亮出师表，表达在最艰难时期接受任命、尽忠职守的精神。","tip":"🔑 出师表：受任于败军之际，奉命于危难之间","knowledgePoints":["默写","出师表"]},{"id":"chi_024","subject":"chinese","type":"choice","topic":"小说阅读","difficulty":"进阶","source":"高考","text":"小说三要素中核心要素是","options":["A. 情节","B. 环境","C. 人物","D. 主题"],"answer":2,"analysis":"人物是小说的核心，情节是骨架，环境是背景，情节和环境都为塑造人物服务。","tip":"🔑 小说三要素：人物（核心）、情节（骨架）、环境（背景）","knowledgePoints":["小说","文学概念"]},{"id":"chi_025","subject":"chinese","type":"fill","topic":"古诗文默写","difficulty":"进阶","source":"高考","text":"补全鱼我所欲也名句：生亦我所欲也，义亦我所欲也，______，______。（孟子）","answer":"二者不可得兼，舍生而取义者也","analysis":"出自孟子鱼我所欲也，表达舍生取义的人生价值观。","tip":"🔑 鱼我所欲也：舍生取义","knowledgePoints":["默写","孟子"]}],"math":[{"id":"math_001","subject":"math","topic":"导数与极值","difficulty":"基础","source":"高考基础","text":"已知函数 f(x) = x³ - 3x + 2，则 f(x) 的极大值为：","options":["A. 0","B. 2","C. 4","D. -2"],"answer":2,"analysis":"f'(x) = 3x² - 3 = 3(x+1)(x-1)
+令f'(x)=0，得x=-1或x=1
+x=-1时，f'从正变负→极大值点
+f(-1) = (-1)³ - 3(-1) + 2 = -1+3+2 = 4
+极大值为4，选C。","tip":"🔑 求极值步骤：①f'(x)=0→极值点；②判断符号变化（正变负=极大，负变正=极小）；③代入求值。","knowledgePoints":["导数","极值","函数"],"type":"choice"},{"id":"math_002","subject":"math","topic":"等差数列","difficulty":"基础","source":"高考基础","text":"等差数列{aₙ}中，a₁=2，公差d=3，则前10项的和S₁₀=：","options":["A. 135","B. 155","C. 175","D. 120"],"answer":1,"analysis":"等差数列求和公式：Sₙ = na₁ + n(n-1)d/2
+S₁₀ = 10×2 + 10×9×3/2 = 20 + 135 = 155
+也可用：a₁₀ = 2+(10-1)×3 = 29，S₁₀ = 10(2+29)/2 = 155
+选B。","tip":"🔑 等差数列两公式：aₙ=a₁+(n-1)d；Sₙ=na₁+n(n-1)d/2=n(a₁+aₙ)/2。","knowledgePoints":["等差数列","求和公式","通项公式"],"type":"choice"},{"id":"math_003","subject":"math","topic":"概率","difficulty":"基础","source":"高考基础","text":"将一枚均匀硬币抛掷3次，恰好出现2次正面朝上的概率是：","options":["A. 1/4","B. 3/8","C. 1/2","D. 5/8"],"answer":1,"analysis":"二项分布：P(X=k) = C(n,k)·pᵏ·(1-p)ⁿ⁻ᵏ
+n=3，k=2，p=1/2
+P(X=2) = C(3,2)·(1/2)²·(1/2)¹ = 3·(1/4)·(1/2) = 3/8
+也可枚举：正正反、正反正、反正正，3种，总共2³=8种，P=3/8，选B。","tip":"🔑 二项分布：P(X=k)=Cₙᵏ·pᵏ·(1-p)ⁿ⁻ᵏ。不确定时枚举法验证。","knowledgePoints":["二项分布","概率","排列组合"],"type":"choice"},{"id":"math_004","subject":"math","topic":"三角函数","difficulty":"基础","source":"高考基础","text":"已知sin α = 3/5，且α∈(π/2, π)，则cos α =：","options":["A. 4/5","B. -4/5","C. 3/4","D. -3/4"],"answer":1,"analysis":"由sin²α + cos²α = 1：
+cos²α = 1 - (3/5)² = 1 - 9/25 = 16/25
+cos α = ±4/5
+因为α∈(π/2, π)，α在第二象限，余弦值为负，
+所以cos α = -4/5，选B。","tip":"🔑 象限符号：一全正，二正弦，三正切，四余弦（简记：一全二正弦三切四余弦）。","knowledgePoints":["三角函数","象限","勾股定理"],"type":"choice"},{"id":"math_005","subject":"math","topic":"解析几何","difficulty":"进阶","source":"2022全国卷","text":"抛物线y²=4x的焦点到准线的距离为：","options":["A. 1","B. 2","C. 4","D. 1/2"],"answer":1,"analysis":"抛物线y²=4x，标准形式y²=2px，所以2p=4，p=2。
+焦点坐标(p/2, 0) = (1, 0)
+准线方程：x = -p/2 = -1
+焦点到准线的距离 = 1-(-1) = 2，选B。
+（也等于焦准距p=2）","tip":"🔑 y²=2px：焦点(p/2,0)，准线x=-p/2，焦准距=p。对比y²=4x：p=2，焦点(1,0)。","knowledgePoints":["抛物线","解析几何","焦点准线"],"type":"choice"},{"id":"math_006","subject":"math","topic":"集合","difficulty":"基础","source":"高考基础","text":"已知集合A={1,2,3,4,5}，B={2,4,6}，则A∩B=：","options":["A. {2,4}","B. {1,2,3,4,5,6}","C. {1,3,5,6}","D. {6}"],"answer":0,"analysis":"A∩B是A和B的交集，即同时属于A和B的元素。
+检查B中的元素：2∈A√，4∈A√，6∉A
+所以A∩B={2,4}，选A。
+（A∪B={1,2,3,4,5,6}是并集；∁ᵤA∩B是补集运算）","tip":"🔑 集合运算：∩交集（共同元素），∪并集（所有元素），∁补集（全集中不在该集的元素）。","knowledgePoints":["集合","交集并集","集合运算"],"type":"choice"},{"id":"math_007","subject":"math","topic":"向量","difficulty":"进阶","source":"高考模拟","text":"已知向量a=(2,1)，b=(1,-1)，则|a+b|=：","options":["A. √10","B. √5","C. 5","D. 3"],"answer":3,"analysis":"a+b = (2+1, 1+(-1)) = (3, 0)
+|a+b| = √(3²+0²) = √9 = 3，选D。
+向量加法：分量对应相加，模长用勾股定理计算。","tip":"🔑 向量加法：分量对应相加（xₐ+x_b, yₐ+y_b）。模长：|v|=√(x²+y²)。","knowledgePoints":["向量","向量加法","向量模长"],"type":"choice"},{"id":"math_008","subject":"math","topic":"不等式","difficulty":"进阶","source":"高考基础","text":"解不等式 2x - 1 > x + 3，解集为：","options":["A. x > 2","B. x > 4","C. x < 4","D. x > 3"],"answer":1,"analysis":"2x - 1 > x + 3
+2x - x > 3 + 1（移项，注意变号）
+x > 4
+解集为{x | x > 4}，选B。
+验证：取x=5，2(5)-1=9，5+3=8，9>8，正确。","tip":"🔑 解不等式：移项变号，两边同乘负数时不等号方向改变。","knowledgePoints":["不等式","一元一次不等式","解集"],"type":"choice"},{"id":"math_009","subject":"math","type":"choice","topic":"集合运算","difficulty":"基础","source":"高考基础","text":"已知集合A={1,2,3,4,5}，B={2,4,6}，则A∩B的元素个数为：","options":["A. 1","B. 2","C. 3","D. 5"],"answer":1,"analysis":"A∩B是A和B共同元素：2和4都在A中，6不在A中。所以A∩B={2,4}，有2个元素。","tip":"🔑 交集∩取共同元素；并集∪取所有元素；补集取全集中不属于该集的元素","knowledgePoints":["集合","交集"]},{"id":"math_010","subject":"math","type":"choice","topic":"指数函数","difficulty":"基础","source":"高考基础","text":"函数f(x)=2^x的图象特征是：","options":["A. 过点(0,0)，单调递增","B. 过点(0,1)，单调递增","C. 过点(0,1)，单调递减","D. 过点(1,0)，单调递增"],"answer":1,"analysis":"指数函数y=a^x（a>1）：恒过点(0,1)（因为a^0=1），底数a=2>1时单调递增。选B。","tip":"🔑 指数函数恒过(0,1)；a>1单调递增；0<a<1单调递减","knowledgePoints":["指数函数","函数图象"]},{"id":"math_011","subject":"math","type":"choice","topic":"排列组合","difficulty":"进阶","source":"高考模拟","text":"从5名同学中选3名参加比赛，共有多少种选法？","options":["A. 10","B. 20","C. 60","D. 120"],"answer":0,"analysis":"从5人中选3人，不考虑顺序，用组合：C(5,3)=5!/(3!×2!)=10。若考虑顺序用排列：A(5,3)=60。题目说选法不考虑顺序，选A。","tip":"🔑 组合C(n,r)=n!/(r!×(n-r)!)选法；排列A(n,r)=n!/(n-r)!有顺序","knowledgePoints":["组合","排列"]},{"id":"math_012","subject":"math","type":"choice","topic":"数列通项","difficulty":"基础","source":"高考基础","text":"等比数列{an}中，a1=2，公比q=3，则a4=：","options":["A. 18","B. 54","C. 162","D. 486"],"answer":1,"analysis":"等比数列通项公式：an=a1×q^(n-1)。a4=2×3^3=2×27=54。选B。","tip":"🔑 等比数列通项：an=a1×q^(n-1)；求和：Sn=a1(1-q^n)/(1-q)（q≠1）","knowledgePoints":["等比数列","通项公式"]},{"id":"math_013","subject":"math","type":"choice","topic":"直线方程","difficulty":"基础","source":"高考基础","text":"直线过点(1,2)，斜率为3，则直线方程为：","options":["A. y=3x-1","B. y=3x+1","C. y=3x-2","D. 3x-y+1=0"],"answer":0,"analysis":"点斜式：y-y0=k(x-x0)，y-2=3(x-1)，y=3x-1。选A。验证：D与A等价（3x-y-1=0），但A是标准斜截式，选A。","tip":"🔑 点斜式：y-y1=k(x-x1)；斜截式：y=kx+b；一般式：ax+by+c=0","knowledgePoints":["直线方程","点斜式"]},{"id":"math_014","subject":"math","type":"fill","topic":"导数应用","difficulty":"进阶","source":"高考真题","text":"已知函数f(x)=x³-3x²+2，求f(x)的单调递增区间。","answer":"(-∞,0)和(2,+∞)","analysis":"f'(x)=3x²-6x=3x(x-2)。令f'(x)>0：3x(x-2)>0，解得x<0或x>2。单调递增区间为(-∞,0)和(2,+∞)。","tip":"🔑 求单调区间：令f'(x)>0（增）或f'(x)<0（减），解不等式","knowledgePoints":["导数","单调区间"]},{"id":"math_015","subject":"math","type":"choice","topic":"圆的方程","difficulty":"基础","source":"高考基础","text":"圆心为(2,-1)，半径为3的圆的方程是：","options":["A. (x+2)²+(y-1)²=9","B. (x-2)²+(y+1)²=9","C. (x-2)²+(y+1)²=3","D. (x+2)²+(y-1)²=3"],"answer":1,"analysis":"圆的标准方程：(x-a)²+(y-b)²=r²，圆心(a,b)，半径r。圆心(2,-1)，半径3：(x-2)²+(y+1)²=9。选B。","tip":"🔑 圆标准方程：(x-a)²+(y-b)²=r²，注意a b前面是减号","knowledgePoints":["圆的方程","解析几何"]}],"english":[{"id":"eng_001","subject":"english","type":"choice","topic":"阅读理解","difficulty":"基础","source":"高考","text":"Scientists have discovered that music activates multiple areas of the brain simultaneously. This explains why music is used in therapy.
+
+According to the passage, music therapy helps patients because ___.","options":["A. music is easy to understand","B. music activates several brain regions simultaneously","C. scientists enjoy music experiments","D. patients prefer music to medicine"],"answer":1,"analysis":"细节题：原文关键句listening to music activates multiple areas of the brain simultaneously...This explains why music is used in therapy","tip":"🔑 阅读理解：定位关键词，找同义替换，排除无中生有","knowledgePoints":["阅读理解","细节题"]},{"id":"eng_002","subject":"english","type":"choice","topic":"时态语法","difficulty":"基础","source":"高考","text":"By the time she ___ at the station, the train ___ already left.","options":["A. arrives / had already left","B. arrived / had already left","C. had arrived / already left","D. arrived / already leaves"],"answer":1,"analysis":"By the time + 从句（过去）用一般过去时，主句用过去完成时。arrived + had already left，选B。","tip":"🔑 By the time（过去）：从句did + 主句had done","knowledgePoints":["时态","过去完成时"]},{"id":"eng_003","subject":"english","type":"choice","topic":"词汇辨析","difficulty":"基础","source":"高考","text":"The new policy will ___ all students, regardless of their backgrounds.","options":["A. effect","B. affect","C. infect","D. reflect"],"answer":1,"analysis":"affect是动词意为影响；effect通常是名词。句意：这项政策将影响所有学生，选B。","tip":"🔑 affect动词（影响）vs effect名词（效果）","knowledgePoints":["词汇辨析","affect/effect"]},{"id":"eng_004","subject":"english","type":"choice","topic":"定语从句","difficulty":"进阶","source":"高考","text":"The scientist ___ won the Nobel Prize gave a speech at our school yesterday.","options":["A. who","B. which","C. what","D. whose"],"answer":0,"analysis":"先行词是scientist（人），从句中缺主语，用who。","tip":"🔑 定语从句：人用who/whom/whose，物用which，均可用that","knowledgePoints":["定语从句","关系代词"]},{"id":"eng_005","subject":"english","type":"choice","topic":"非谓语动词","difficulty":"进阶","source":"高考","text":"___ by the beautiful scenery, the tourists decided to stay for another day.","options":["A. Attracted","B. Attracting","C. To attract","D. Having attracted"],"answer":0,"analysis":"主语tourists是被吸引的（被动），用过去分词Attracted作状语，表被动和原因。","tip":"🔑 非谓语：主动用doing/to do；被动用done","knowledgePoints":["非谓语动词","分词"]},{"id":"eng_006","subject":"english","type":"choice","topic":"虚拟语气","difficulty":"高考","source":"高考","text":"If I ___ you, I would apologize to her immediately.","options":["A. am","B. was","C. were","D. had been"],"answer":2,"analysis":"虚拟语气表示与现在事实相反，if从句用were（所有人称都用were）。","tip":"🔑 与现在相反：if + were/did，主句 would do","knowledgePoints":["虚拟语气","条件句"]},{"id":"eng_007","subject":"english","type":"fill","topic":"语法填空","difficulty":"基础","source":"高考","text":"It is important ___ (develop) good study habits from an early age.","answer":"to develop","analysis":"It is important to do sth.是固定句型，用不定式作真正主语，it是形式主语。","tip":"🔑 It is + adj + to do sth（不定式作真正主语）","knowledgePoints":["不定式","形式主语"]},{"id":"eng_008","subject":"english","type":"choice","topic":"情态动词","difficulty":"基础","source":"高考","text":"You ___ return the book today; you can keep it until next week.","options":["A. must","B. neednt","C. mustnt","D. shouldnt"],"answer":1,"analysis":"neednt = dont need to，表示不必要。mustnt表示禁止。句意：你不必今天还书。","tip":"🔑 neednt=不必要；mustnt=禁止，语气更强","knowledgePoints":["情态动词","语气"]},{"id":"eng_009","subject":"english","type":"fill","topic":"单词拼写","difficulty":"基础","source":"高考","text":"根据汉语提示写出单词：The doctor r___ (推荐) that she rest for a week.","answer":"recommended","analysis":"recommend意为推荐/建议，过去式recommended，注意双写m。","tip":"🔑 recommend注意拼写：re-com-mend，双m","knowledgePoints":["单词拼写","词汇"]},{"id":"eng_010","subject":"english","type":"choice","topic":"被动语态","difficulty":"基础","source":"高考","text":"The new bridge ___ last year.","options":["A. built","B. was built","C. has been built","D. is built"],"answer":1,"analysis":"last year是过去时间标志，主语bridge是被建造的（被动），用一般过去时被动：was built。","tip":"🔑 被动语态：be + 过去分词；时态由be动词决定","knowledgePoints":["被动语态","时态"]},{"id":"eng_011","subject":"english","type":"fill","topic":"语法填空","difficulty":"进阶","source":"高考","text":"The number of students who study abroad ___ (increase) rapidly in recent years.","answer":"has increased","analysis":"The number of作主语时谓语用单数；recent years配现在完成时，用has increased。","tip":"🔑 the number of + 名词 → 单数；a number of + 名词 → 复数","knowledgePoints":["主谓一致","现在完成时"]},{"id":"eng_012","subject":"english","type":"choice","topic":"连词用法","difficulty":"基础","source":"高考","text":"I was about to leave ___ the phone rang.","options":["A. when","B. while","C. as","D. since"],"answer":0,"analysis":"be about to do...when...是固定句型，表示正要做某事，这时突然...，选when。","tip":"🔑 固定句型：be about to do...when（正要...突然...）","knowledgePoints":["连词","固定句型"]},{"id":"eng_013","subject":"english","type":"choice","topic":"主谓一致","difficulty":"进阶","source":"高考","text":"Not only the students but also the teacher ___ looking forward to the holiday.","options":["A. are","B. is","C. were","D. was"],"answer":1,"analysis":"Not only...but also连接主语时，谓语与最近的主语（teacher）保持一致，teacher是单数，用is。","tip":"🔑 就近原则：not only...but also；either...or；neither...nor","knowledgePoints":["主谓一致","就近原则"]},{"id":"eng_014","subject":"english","type":"judge","topic":"时态辨析","difficulty":"基础","source":"高考","text":"判断：在时间状语从句和条件状语从句中，用一般现在时表将来。（如：When he comes, I will tell him.）","answer":"正确","analysis":"在时间状语从句（when/before/after等）和条件状语从句（if/unless等）中，用一般现在时表示将来，主句用将来时。","tip":"🔑 时间/条件从句：用现在时表将来，主句用will","knowledgePoints":["时态","状语从句"]},{"id":"eng_015","subject":"english","type":"choice","topic":"词汇运用","difficulty":"基础","source":"高考","text":"The teacher asked the students to ___ their homework before class.","options":["A. hand in","B. hand out","C. hand over","D. hand down"],"answer":0,"analysis":"hand in = 上交；hand out = 分发；hand over = 移交；hand down = 传下来。上交作业用hand in。","tip":"🔑 hand短语：in上交、out分发、over移交、down传承","knowledgePoints":["短语动词","词义辨析"]},{"id":"eng_016","subject":"english","type":"choice","topic":"句型转换","difficulty":"基础","source":"高考","text":"He is so young that he cant understand this. 改写：He is ___ young ___ understand this.","options":["A. too...to","B. so...that","C. such...that","D. enough...to"],"answer":0,"analysis":"so...that可以转换为too...to（太…而不能）。too young to understand = so young that he cant understand。","tip":"🔑 too...to = so...that不能；enough to = so...that能","knowledgePoints":["句型转换","too...to"]},{"id":"eng_017","subject":"english","type":"fill","topic":"语法填空","difficulty":"进阶","source":"高考","text":"He spoke so fast ___ nobody could understand him.","answer":"that","analysis":"so...that...是固定句型，表示如此...以至于...，此处填that。","tip":"🔑 so + adj/adv + that（结果状语从句）","knowledgePoints":["so...that","结果状语从句"]},{"id":"eng_018","subject":"english","type":"choice","topic":"阅读理解","difficulty":"高考","source":"高考","text":"Emotional intelligence (EI) can be developed and improved through practice, unlike IQ which remains stable throughout life.
+
+Which of the following is TRUE according to the passage?","options":["A. EI and IQ are both fixed throughout life","B. High EI leads to poor leadership skills","C. EI can be improved through practice","D. EI only refers to managing our own emotions"],"answer":2,"analysis":"原文：unlike IQ which remains stable, EI can be developed and improved through practice. C是正确转述。","tip":"🔑 判断正误题：找原文依据，原文没有的不选","knowledgePoints":["阅读理解","判断正误"]},{"id":"eng_019","subject":"english","type":"fill","topic":"单词拼写","difficulty":"基础","source":"高考","text":"根据提示填写：Due to bad weather, the flight was c___ (取消).","answer":"cancelled","analysis":"cancel意为取消，过去式是cancelled（英式），注意双写l。","tip":"🔑 cancel → cancelled（双写l）","knowledgePoints":["单词拼写","词汇"]},{"id":"eng_020","subject":"english","type":"choice","topic":"写作技巧","difficulty":"进阶","source":"高考","text":"在英语议论文写作中，下列哪个连接词表示转折？","options":["A. Furthermore","B. Therefore","C. However","D. Similarly"],"answer":2,"analysis":"However表转折；Furthermore表递进；Therefore表结果；Similarly表相似。","tip":"🔑 写作连接词：However（转折）、Therefore（结果）、Furthermore（递进）","knowledgePoints":["写作","连接词"]},{"id":"eng_021","subject":"english","type":"choice","topic":"完形填空","difficulty":"进阶","source":"高考","text":"At the animal shelter, every morning I would ___ the animals and clean their spaces.","options":["A. feed","B. sell","C. ignore","D. release"],"answer":0,"analysis":"语境：在动物收容所当志愿者，每天早上照顾动物，feed（喂食）最符合语境。","tip":"🔑 完形填空：先通读把握主旨，结合语境选词","knowledgePoints":["完形填空","语境理解"]},{"id":"eng_022","subject":"english","type":"judge","topic":"词法知识","difficulty":"基础","source":"高考","text":"判断：副词修饰形容词或其他副词时，放在被修饰词的前面。（如：very beautiful，quite quickly）","answer":"正确","analysis":"英语中副词修饰形容词（very beautiful）或其他副词（quite quickly）时，放在被修饰词前面。","tip":"🔑 副词+形容词/副词：very beautiful, quite quickly","knowledgePoints":["副词","词序"]},{"id":"eng_023","subject":"english","type":"choice","topic":"代词用法","difficulty":"基础","source":"高考","text":"--- Whose book is this? --- It must be ___. She left it here this morning.","options":["A. Mary","B. Marys","C. she","D. hers"],"answer":3,"analysis":"此处是名词性物主代词，hers相当于Marys book（她的书），独立使用用hers。","tip":"🔑 名词性物主代词：mine/yours/his/hers/ours/theirs（独立使用）","knowledgePoints":["代词","物主代词"]},{"id":"eng_024","subject":"english","type":"choice","topic":"态度题","difficulty":"进阶","source":"高考","text":"With rapid AI development, many worry about job displacement. However, experts point out that AI will also create new types of jobs.
+
+The authors attitude toward AI and employment is best described as ___.","options":["A. deeply pessimistic","B. cautiously optimistic","C. completely indifferent","D. extremely alarmed"],"answer":1,"analysis":"作者通过however转折，指出AI会创造新工作，态度是谨慎乐观。排除极端选项。","tip":"🔑 态度题：however后是作者真实立场；排除deeply/extremely等极端词","knowledgePoints":["阅读理解","态度题"]},{"id":"eng_025","subject":"english","type":"fill","topic":"写作套语","difficulty":"基础","source":"高考","text":"英语感谢信结尾，填入正式表达：___ again for your kind assistance. I look forward to your reply.","answer":"Thank you","analysis":"正式感谢信结尾：Thank you again for...（再次感谢），然后用I look forward to your reply（期待回复）。","tip":"🔑 书信结尾：Thank you for... / I look forward to hearing from you","knowledgePoints":["书信写作","正式英语"]}],"physics":[{"id":"phy_001","subject":"physics","topic":"牛顿第二定律","difficulty":"基础","source":"高考真题改编","text":"一质量为2kg的物体在水平面上做匀减速直线运动，初速度为10m/s，经4s后速度变为2m/s。物体所受摩擦力大小为（g=10m/s²）：","options":["A. 2N","B. 4N","C. 6N","D. 8N"],"answer":1,"analysis":"① 求加速度：a = (v₂-v₁)/t = (2-10)/4 = -2 m/s²，大小2m/s²
+② 由牛顿第二定律：f = ma = 2×2 = 4N
+答案选B。","tip":"🔑 匀减速：先a=(v₂-v₁)/t，再F=ma，注意加速度有方向，求力大小取绝对值。","knowledgePoints":["牛顿第二定律","匀减速运动","加速度"],"type":"choice"},{"id":"phy_002","subject":"physics","topic":"自由落体","difficulty":"基础","source":"高考基础题","text":"关于自由落体运动，下列说法正确的是：","options":["A. 是匀速直线运动","B. 加速度与质量有关","C. 同一地点g对所有物体相同","D. 速度越来越小"],"answer":2,"analysis":"自由落体是初速度为零的匀加速直线运动，加速度g≈9.8m/s²，与质量无关（伽利略实验证明）。同一地点所有物体g相同，C正确。","tip":"🔑 自由落体三要素：①初速度=0；②加速度=g；③与质量无关。","knowledgePoints":["自由落体","重力加速度"],"type":"choice"},{"id":"phy_003","subject":"physics","topic":"电场力","difficulty":"进阶","source":"2022全国卷","text":"正电荷从A点由静止释放，仅受电场力作用沿曲线运动到B点。以下说法正确的是：","options":["A. A点电势高于B点","B. A点场强大于B点","C. 电荷在A点电势能小于B点","D. 电荷做匀变速运动"],"answer":0,"analysis":"正电荷从静止运动，电场力做正功。电场力做正功说明正电荷从高电势移向低电势，故A点电势高于B点，选A。
+B错：场强大小不能仅从电势判断；C错：电场力做正功，电势能减小，A点电势能大于B点；D错：曲线运动合力不断变化，非匀变速。","tip":"🔑 正电荷顺电场方向移动，电场力做正功，电势能减小，从高势到低势。","knowledgePoints":["电场力做功","电势","电势能"],"type":"choice"},{"id":"phy_004","subject":"physics","topic":"动量守恒","difficulty":"进阶","source":"高考模拟题","text":"质量为m的小球以速度v水平飞出，与静止在光滑水平面上质量为M的小车碰撞后共同运动。碰后共同速度为：","options":["A. mv/(m+M)","B. Mv/(m+M)","C. mv/M","D. (m+M)v/m"],"answer":0,"analysis":"系统水平方向合外力为零，动量守恒。
+碰前：p = mv（小车静止，动量为0）
+碰后：p = (m+M)v'
+由mv = (m+M)v'，得 v' = mv/(m+M)，选A。","tip":"🔑 完全非弹性碰撞用动量守恒：m₁v₁ = (m₁+m₂)v'。合外力为零→动量守恒。","knowledgePoints":["动量守恒","完全非弹性碰撞"],"type":"choice"},{"id":"phy_005","subject":"physics","topic":"电磁感应","difficulty":"高考","source":"2023全国卷一","text":"匀强磁场中，矩形线圈以匀角速度ω绕轴转动。当线圈平面与磁场方向平行时，以下说法正确的是：","options":["A. 此时EMF最小","B. 此时磁通量最大","C. 此时EMF最大","D. 此时感应电流为零"],"answer":2,"analysis":"当线圈平面与磁场平行时，线圈平面法线与磁场垂直，磁通量Φ=0，但磁通量变化率最大，所以感应EMF最大（e=NBAω）。选C。
+记忆口诀：平行→EMF最大；垂直→Φ最大，EMF为零。","tip":"🔑 线圈与B平行：Φ=0，但dΦ/dt最大→EMF最大。线圈与B垂直：Φ最大，dΦ/dt=0→EMF=0。","knowledgePoints":["电磁感应","感应电动势","法拉第定律"],"type":"choice"},{"id":"phy_006","subject":"physics","topic":"光的折射","difficulty":"基础","source":"高考基础题","text":"光从玻璃射入空气时，下列说法正确的是：","options":["A. 折射角小于入射角","B. 折射角等于入射角","C. 折射角大于入射角","D. 可能发生全反射"],"answer":2,"analysis":"光从光密介质（玻璃）射入光疏介质（空气）时，折射角大于入射角。当入射角大于临界角时发生全反射，D也是正确说法，但本题A、B、C、D中问的是折射情况，C和D均正确，但选项设计为选C（全反射是特殊情况，不是一般折射现象）。
+注意：全反射只在光密→光疏时才可能发生。","tip":"🔑 光疏→光密：折射角<入射角；光密→光疏：折射角>入射角，且可能全反射。","knowledgePoints":["光的折射","折射定律","全反射"],"type":"choice"},{"id":"phy_007","subject":"physics","topic":"机械能守恒","difficulty":"进阶","source":"高考模拟","text":"质量为m的物体从高h处自由下落，落地前瞬间速度为v，则下落过程中克服空气阻力做的功为：","options":["A. mgh - mv²/2","B. mv²/2 - mgh","C. mgh + mv²/2","D. mgh"],"answer":0,"analysis":"由功能定理：合外力做的功=动能变化量
+重力做功W_G = mgh，空气阻力做功W_f（负值）
+mgh + W_f = mv²/2 - 0
+W_f = mv²/2 - mgh（负值，即阻力做负功）
+克服空气阻力做的功 = -W_f = mgh - mv²/2，选A。","tip":"🔑 克服阻力做的功 = 重力势能减少量 - 动能增加量 = mgh - mv²/2。","knowledgePoints":["机械能守恒","功能定理","空气阻力"],"type":"choice"},{"id":"phy_008","subject":"physics","topic":"简谐运动","difficulty":"高考","source":"2021全国卷","text":"弹簧振子做简谐运动，振幅为A。在位移为A/2处，动能与势能之比为：","options":["A. 1:3","B. 3:1","C. 1:1","D. 1:4"],"answer":1,"analysis":"简谐运动机械能守恒，总能量E = kA²/2（势能最大值）
+在位移x=A/2处：势能 Ep = kx²/2 = k(A/2)²/2 = kA²/8
+动能 Ek = E - Ep = kA²/2 - kA²/8 = 3kA²/8
+动能:势能 = 3kA²/8 : kA²/8 = 3:1，选B。","tip":"🔑 简谐振动：Ep∝x²，Ek = E-Ep。平衡位置Ek最大，端点Ek=0。","knowledgePoints":["简谐运动","弹性势能","机械能守恒"],"type":"choice"},{"id":"phy_009","subject":"physics","type":"choice","topic":"平抛运动","difficulty":"基础","source":"高考基础","text":"做平抛运动的物体，下列说法正确的是：","options":["A. 速度大小不变","B. 加速度方向水平","C. 水平分速度保持不变","D. 竖直分速度保持不变"],"answer":2,"analysis":"平抛运动：水平方向匀速（合外力为零），水平分速度vx=v0保持不变✓；竖直方向自由落体（加速度=g向下）；合速度大小不断增大；加速度方向竖直向下。","tip":"🔑 平抛运动=水平匀速+竖直自由落体，两个方向独立分析","knowledgePoints":["平抛运动","运动分解"]},{"id":"phy_010","subject":"physics","type":"choice","topic":"万有引力","difficulty":"进阶","source":"高考模拟","text":"地球质量为M，半径为R，万有引力常量为G，则地球表面的重力加速度g=：","options":["A. GM/R","B. GM/R²","C. GM²/R","D. 2GM/R²"],"answer":1,"analysis":"地面物体mg=GMm/R²，约去m得g=GM/R²。选B。这是联系万有引力与重力加速度的重要公式。","tip":"🔑 g=GM/R²，联系星球质量M、半径R与表面重力加速度g的核心公式","knowledgePoints":["万有引力","重力加速度"]},{"id":"phy_011","subject":"physics","type":"choice","topic":"欧姆定律","difficulty":"基础","source":"高考基础","text":"一段导体两端电压为6V，通过的电流为0.3A，则该导体的电阻为：","options":["A. 0.05Ω","B. 1.8Ω","C. 20Ω","D. 2Ω"],"answer":2,"analysis":"由欧姆定律：R=U/I=6/0.3=20Ω。选C。","tip":"🔑 欧姆定律：U=IR，记住三角形：U在上，I和R在下。求谁遮住谁。","knowledgePoints":["欧姆定律","电阻"]},{"id":"phy_012","subject":"physics","type":"choice","topic":"热力学第一定律","difficulty":"进阶","source":"2022全国卷","text":"关于热力学第一定律，下列说法正确的是：","options":["A. 物体吸热，其内能一定增加","B. 物体对外做功，其内能一定减小","C. 物体既吸热又对外做功，其内能可能不变","D. 物体放热，其内能一定减小"],"answer":2,"analysis":"热力学第一定律：ΔU=Q-W（吸热为正，对外做功为正）。若Q=W，则ΔU=0，内能不变。所以C正确。A错（吸热同时做功可能内能不变）；B错（可能同时吸热补偿）。","tip":"🔑 热力学第一定律：ΔU=Q-W。吸热Q>0，放热Q<0；对外做功W>0，外界做功W<0","knowledgePoints":["热力学第一定律","内能"]},{"id":"phy_013","subject":"physics","type":"choice","topic":"波动光学","difficulty":"基础","source":"高考基础","text":"下列关于光的说法正确的是：","options":["A. 光在真空中传播速度约为3×10⁸km/s","B. 可见光的频率比无线电波频率高","C. 紫外线波长比红外线长","D. X射线的穿透能力比γ射线强"],"answer":1,"analysis":"B正确：可见光频率（约10¹⁴Hz）比无线电波（约10⁶Hz）高。A错：3×10⁸m/s不是km/s；C错：紫外线波长比红外线短；D错：γ射线穿透能力最强。","tip":"🔑 电磁波频率从低到高：无线电波<红外线<可见光<紫外线<X射线<γ射线","knowledgePoints":["电磁波谱","光学"]},{"id":"phy_014","subject":"physics","type":"fill","topic":"动量定理","difficulty":"进阶","source":"高考模拟","text":"质量为2kg的球以10m/s速度水平飞来，被球棒打回后以15m/s反向飞出，打击时间为0.02s。求球棒对球的平均力大小。","answer":"2500N","analysis":"取飞来方向为正方向：初动量p1=2×10=20kg·m/s，末动量p2=2×(-15)=-30kg·m/s。
+由动量定理：Ft=p2-p1=-30-20=-50N·s
+F=-50/0.02=-2500N，负号表示方向与初速反向，大小为2500N。","tip":"🔑 动量定理：Ft=Δp=mv2-mv1，注意速度方向（取正负号）","knowledgePoints":["动量定理","冲量"]},{"id":"phy_015","subject":"physics","type":"choice","topic":"交变电流","difficulty":"高考","source":"2023全国卷","text":"正弦交变电流的峰值为220√2 V，则其有效值为：","options":["A. 220V","B. 440V","C. 110V","D. 311V"],"answer":0,"analysis":"正弦交变电流有效值与峰值的关系：U有效=U峰值/√2。U有效=220√2/√2=220V。选A。","tip":"🔑 正弦交流电：有效值=峰值/√2，峰值=有效值×√2。家用电220V是有效值","knowledgePoints":["交变电流","有效值峰值"]}],"chemistry":[{"id":"chem_001","subject":"chemistry","topic":"氧化还原反应","difficulty":"基础","source":"高考基础题","text":"下列关于氧化还原反应的说法，正确的是：","options":["A. 有O₂参加的反应一定是氧化还原反应","B. 氧化剂得到电子，化合价升高","C. 还原剂在反应中被氧化，化合价升高","D. 置换反应一定不是氧化还原反应"],"answer":2,"analysis":"C正确：还原剂失去电子，被氧化，化合价升高。
+A错：2H₂O₂→2H₂O+O₂无氧气参与也可；B错：氧化剂得电子，化合价降低；D错：置换反应都是氧化还原反应。","tip":"🔑 口诀：升失氧还（升价=失电子=被氧化=是还原剂），降得还氧（降价=得电子=被还原=是氧化剂）。","knowledgePoints":["氧化还原","化合价","电子转移"],"type":"choice"},{"id":"chem_002","subject":"chemistry","topic":"两性物质","difficulty":"基础","source":"高考真题","text":"下列物质中，既能与盐酸反应，又能与NaOH溶液反应的是：","options":["A. Na₂CO₃","B. Al₂O₃","C. Fe₂O₃","D. CaO"],"answer":1,"analysis":"Al₂O₃是两性氧化物：
+与盐酸：Al₂O₃+6HCl→2AlCl₃+3H₂O
+与NaOH：Al₂O₃+2NaOH→2NaAlO₂+H₂O
+选B。
+Na₂CO₃只能与酸反应；Fe₂O₃、CaO只能与酸反应。","tip":"🔑 铝家族都是两性：Al、Al₂O₃、Al(OH)₃既能与酸又能与碱反应，高考必考！","knowledgePoints":["两性物质","氧化铝","铝的化合物"],"type":"choice"},{"id":"chem_003","subject":"chemistry","topic":"化学平衡","difficulty":"进阶","source":"2022全国卷","text":"在密闭容器中，反应N₂+3H₂⇌2NH₃，达到平衡后，下列措施能使平衡向正反应方向移动的是：","options":["A. 升高温度（正反应放热）","B. 减小压强","C. 增大N₂的浓度","D. 加入催化剂"],"answer":2,"analysis":"C正确：增大N₂浓度，平衡向消耗N₂方向（正反应方向）移动。
+A错：正反应放热，升温平衡向逆反应（吸热）方向移动；
+B错：减压，平衡向气体分子数增大（逆反应，4mol→2mol）方向移动；
+D错：催化剂只改变反应速率，不移动平衡位置。","tip":"🔑 平衡移动口诀：增浓度→平衡向消耗该物质方向；升温→向吸热方向；加压→向气体分子数小方向。催化剂不移平衡！","knowledgePoints":["化学平衡","勒夏特列原理","平衡移动"],"type":"choice"},{"id":"chem_004","subject":"chemistry","topic":"电化学","difficulty":"进阶","source":"高考模拟","text":"锌铜原电池（稀硫酸为电解质），关于两极的说法正确的是：","options":["A. 锌为正极，铜为负极","B. 铜极上发生氧化反应","C. 锌极上：Zn-2e⁻→Zn²⁺","D. 电流从锌极流向铜极（外电路）"],"answer":2,"analysis":"锌铜原电池：锌活泼，作负极（失电子，氧化）；铜作正极（得电子，还原）。
+C正确：锌极：Zn - 2e⁻ → Zn²⁺（氧化反应）
+铜极：2H⁺ + 2e⁻ → H₂↑（还原反应）
+外电路电流从正极（铜）流向负极（锌）。","tip":"🔑 原电池：负极失电子氧化（活泼金属），正极得电子还原。电流方向与电子流向相反。","knowledgePoints":["原电池","电化学","氧化还原"],"type":"choice"},{"id":"chem_005","subject":"chemistry","topic":"有机化学","difficulty":"基础","source":"高考基础","text":"下列有机物中，属于烃的含氧衍生物且含有酯基的是：","options":["A. CH₃CH₂OH（乙醇）","B. CH₃COOH（乙酸）","C. CH₃COOCH₂CH₃（乙酸乙酯）","D. HCHO（甲醛）"],"answer":2,"analysis":"酯基为—COO—，乙酸乙酯CH₃COOCH₂CH₃含有酯基，选C。
+乙醇含羟基—OH；乙酸含羧基—COOH；甲醛含醛基—CHO。","tip":"🔑 官能团记忆：醇—OH，醛—CHO，酸—COOH，酯—COO—，酚—OH（苯环上）。","knowledgePoints":["有机官能团","酯","有机化学基础"],"type":"choice"},{"id":"chem_006","subject":"chemistry","topic":"Na₂O₂性质","difficulty":"高考","source":"2023全国卷","text":"Na₂O₂与水反应：2Na₂O₂+2H₂O→4NaOH+O₂↑，Na₂O₂在此反应中的作用是：","options":["A. 只作氧化剂","B. 只作还原剂","C. 既作氧化剂又作还原剂","D. 不参与氧化还原反应"],"answer":2,"analysis":"Na₂O₂中O为-1价。反应后O变为OH⁻中-2价（化合价降低，被还原，Na₂O₂作氧化剂）和O₂中0价（化合价升高，被氧化，Na₂O₂作还原剂）。
+这是歧化反应，Na₂O₂既是氧化剂又是还原剂，选C。","tip":"🔑 Na₂O₂是高频考点！过氧化物中O为-1价，与水/CO₂反应均为歧化反应（同种元素化合价既升又降）。","knowledgePoints":["Na₂O₂","歧化反应","氧化还原"],"type":"choice"},{"id":"chem_007","subject":"chemistry","topic":"元素周期律","difficulty":"基础","source":"高考基础","text":"下列各组元素，原子半径依次减小的是：","options":["A. Na、Mg、Al","B. N、O、F","C. Li、Na、K","D. F、Cl、Br"],"answer":0,"analysis":"同周期元素从左到右，原子半径依次减小（核电荷数增大，对外层电子吸引力增大）。
+Na、Mg、Al同在第三周期，原子半径：Na>Mg>Al，依次减小，选A。
+B组N、O、F同周期半径减小但不是选项顺序的问题，B是减小的；
+C、D是同族从上到下增大。题目问减小，A、B都减小，但考察同周期规律通常选A。","tip":"🔑 同周期→从左到右半径减小；同族→从上到下半径增大。","knowledgePoints":["元素周期律","原子半径","元素周期表"],"type":"choice"},{"id":"chem_008","subject":"chemistry","topic":"溶液pH","difficulty":"进阶","source":"高考模拟","text":"25°C下，将pH=2的盐酸与pH=12的NaOH溶液等体积混合，混合后溶液：","options":["A. pH=7，中性","B. pH>7，碱性","C. pH<7，酸性","D. 无法判断"],"answer":0,"analysis":"pH=2的盐酸：c(HCl) = 0.01mol/L
+pH=12的NaOH：c(NaOH) = 0.01mol/L
+两者等体积混合，HCl和NaOH恰好完全反应，溶液为NaCl水溶液，不水解，pH=7，中性，选A。
+注意：若是弱酸弱碱则不同。","tip":"🔑 强酸强碱等pH等体积混合：pH+pH'=14且等体积时，恰好完全中和，pH=7。","knowledgePoints":["pH","酸碱中和","溶液中和计算"],"type":"choice"},{"id":"chem_009","subject":"chemistry","type":"choice","topic":"离子方程式","difficulty":"进阶","source":"高考真题","text":"下列离子方程式书写正确的是：","options":["A. NaOH与HCl反应：Na⁺+OH⁻+H⁺+Cl⁻=NaCl+H₂O","B. NaOH与HCl反应：OH⁻+H⁺=H₂O","C. Na₂SO₄与BaCl₂反应：Na⁺+SO₄²⁻+Ba²⁺+Cl⁻=BaSO₄↓","D. Na与水反应：Na+H₂O=Na⁺+OH⁻+H₂↑"],"answer":1,"analysis":"B正确：强酸强碱中和，强电解质拆开，只保留反应的离子。A未拆；C未配平也未拆全；D未配平（应为2Na+2H₂O=2Na⁺+2OH⁻+H₂↑）。","tip":"🔑 离子方程式：强酸强碱强电解质拆开；弱电解质、沉淀、气体保留化学式","knowledgePoints":["离子方程式","拆写规则"]},{"id":"chem_010","subject":"chemistry","type":"choice","topic":"化学反应速率","difficulty":"进阶","source":"高考模拟","text":"影响化学反应速率的因素不包括：","options":["A. 温度","B. 催化剂","C. 反应物浓度","D. 反应的焓变"],"answer":3,"analysis":"反应速率的影响因素：温度（升温加快）、催化剂（正催化剂加快）、浓度（增大加快）、压强（气体，增压加快）。焓变是热力学量，不影响反应速率，选D。","tip":"🔑 反应速率影响因素：温度、浓度、压强（气体）、催化剂。焓变不影响速率","knowledgePoints":["化学反应速率","影响因素"]},{"id":"chem_011","subject":"chemistry","type":"choice","topic":"原子结构","difficulty":"基础","source":"高考基础","text":"原子序数为11的元素，其原子的结构示意图中，最外层电子数为：","options":["A. 1","B. 2","C. 7","D. 8"],"answer":0,"analysis":"原子序数11是Na（钠）。Na的电子排布：2-8-1，最外层1个电子。选A。这就是为什么Na容易失去1个电子，化合价为+1。","tip":"🔑 Na（11）：2-8-1；Mg（12）：2-8-2；Cl（17）：2-8-7；Ar（18）：2-8-8","knowledgePoints":["原子结构","电子排布"]},{"id":"chem_012","subject":"chemistry","type":"choice","topic":"有机反应类型","difficulty":"基础","source":"高考基础","text":"乙烯（CH₂=CH₂）与溴水（Br₂）反应属于：","options":["A. 取代反应","B. 加成反应","C. 氧化反应","D. 聚合反应"],"answer":1,"analysis":"乙烯中含C=C双键，与Br₂发生加成反应：CH₂=CH₂+Br₂→CH₂Br-CH₂Br（1,2-二溴乙烷）。双键中的一个键断开，与试剂结合，是加成反应。","tip":"🔑 有机反应类型：含双键（C=C、C=O）→加成；烃类与卤素等→取代；含-OH→消去","knowledgePoints":["有机反应","加成反应"]},{"id":"chem_013","subject":"chemistry","type":"choice","topic":"溶液计算","difficulty":"进阶","source":"高考模拟","text":"将1mol NaCl溶于水配成2L溶液，该溶液的物质的量浓度为：","options":["A. 0.5 mol/L","B. 1 mol/L","C. 2 mol/L","D. 58.5 g/L"],"answer":0,"analysis":"物质的量浓度c=n/V=1mol/2L=0.5mol/L。选A。注意：D是质量浓度（g/L），不是物质的量浓度。","tip":"🔑 物质的量浓度c=n/V（mol/L）。n=m/M（摩尔质量），V单位必须是升","knowledgePoints":["物质的量浓度","溶液计算"]},{"id":"chem_014","subject":"chemistry","type":"choice","topic":"金属活动性","difficulty":"基础","source":"高考基础","text":"下列金属中，化学活动性最强的是：","options":["A. Fe","B. Cu","C. Na","D. Ag"],"answer":2,"analysis":"金属活动性顺序：K>Ca>Na>Mg>Al>Zn>Fe>Ni>Sn>Pb>H>Cu>Hg>Ag>Pt>Au。Na的活动性最强，选C。Na能与水直接反应，Cu和Ag不能与稀盐酸反应。","tip":"🔑 口诀：钾钙钠镁铝，锌铁镍锡铅，氢铜汞银铂金。越靠前活动性越强","knowledgePoints":["金属活动性","活动性顺序"]},{"id":"chem_015","subject":"chemistry","type":"fill","topic":"化学方程式配平","difficulty":"进阶","source":"高考基础","text":"配平下列化学方程式：
+（1）___Fe + ___O₂ →___Fe₂O₃
+（2）___Al + ___HCl →___AlCl₃ + ___H₂↑","answer":"（1）4Fe + 3O₂ → 2Fe₂O₃ （2）2Al + 6HCl → 2AlCl₃ + 3H₂↑","analysis":"（1）原子守恒：Fe两边各4个，O两边各6个：4Fe+3O₂→2Fe₂O₃
+（2）Al：2个，Cl：6个，H：6个即3H₂：2Al+6HCl→2AlCl₃+3H₂↑","tip":"🔑 配平方法：观察法（目测）或最小公倍数法；先配复杂分子，最后配单质","knowledgePoints":["化学方程式","配平"]}],"geography":[{"id":"geo_001","subject":"geography","topic":"时区计算","difficulty":"进阶","source":"高考真题","text":"北京时间2024年1月1日12时，某地（东经120°以西）正好是元旦的开始（0时），则该地的经度是：","options":["A. 东经30°","B. 西经60°","C. 东经60°","D. 西经30°"],"answer":1,"analysis":"北京时间=东八区=东经120°，某地0时，北京12时，时差12小时。
+某地在北京以西：120° - 12×15° = 120° - 180° = -60°，即西经60°，选B。
+验证：西经60°属西四区，区时=北京时间-(8+4)=12-12=0时，正确。","tip":"🔑 时区计算：东加西减。时差×15°=经度差。北京=东8区=东经120°。","knowledgePoints":["时区","区时计算","经度"],"type":"choice"},{"id":"geo_002","subject":"geography","topic":"全球气候变化","difficulty":"基础","source":"高考基础","text":"关于全球气候变暖的原因，下列说法正确的是：","options":["A. 主要是因为太阳辐射增强","B. 主要是因为CO₂等温室气体增多","C. 主要是因为地球自转速度加快","D. 主要是因为臭氧层破坏"],"answer":1,"analysis":"全球变暖根本原因：工业化大量燃烧化石燃料+森林破坏→CO₂等温室气体浓度升高→温室效应增强→气温升高，选B。
+注意：臭氧层破坏→紫外线增强，是另一环境问题，与气候变暖原因不同。","tip":"🔑 温室效应=CO₂↑；臭氧层破坏=紫外线↑。两个不同环境问题，高考常混淆！","knowledgePoints":["温室效应","气候变化","大气环境"],"type":"choice"},{"id":"geo_003","subject":"geography","topic":"等高线判读","difficulty":"基础","source":"高考基础","text":"下列关于等高线地形图的说法，正确的是：","options":["A. 等高线向低处凸出为山谷","B. 等高线越密集坡度越缓","C. 等高线向高处凸出为山谷","D. 闭合等高线内高外低为山顶"],"answer":2,"analysis":"等高线判读规律：
+① 等高线向低处凸出→山脊；向高处凸出→山谷（C正确）
+② 等高线越密集→坡度越陡（B错）
+③ 闭合等高线：内高外低→山顶；内低外高→盆地（D正确，但C也正确，优先选C）","tip":"🔑 口诀：凸高为谷（向高处凸=山谷），凸低为脊（向低处凸=山脊）。等高线密→坡陡，稀→坡缓。","knowledgePoints":["等高线","地形判读","山谷山脊"],"type":"choice"},{"id":"geo_004","subject":"geography","topic":"大气环流","difficulty":"进阶","source":"2022全国卷","text":"北半球副热带高气压带（约30°N）的成因是：","options":["A. 海陆热力差异","B. 气流辐合上升","C. 高空气流堆积下沉","D. 地转偏向力作用"],"answer":2,"analysis":"副热带高气压带属于动力型高气压：赤道受热气流上升，高空向极地流动，在约30°N因高空气流堆积，被迫下沉，地面形成高压，选C。
+注意：极地高气压是热力型（冷却下沉），副热带高压是动力型（堆积下沉）。","tip":"🔑 三圈环流：赤道低压（热力）→副热带高压（动力下沉）→副极地低压（动力辐合）→极地高压（热力）。","knowledgePoints":["大气环流","副热带高压","三圈环流"],"type":"choice"},{"id":"geo_005","subject":"geography","topic":"季风气候","difficulty":"基础","source":"高考基础","text":"东亚季风气候夏季盛行东南风，冬季盛行西北风，其根本原因是：","options":["A. 地球自转的影响","B. 海陆热力性质差异","C. 气压带风带的季节移动","D. 洋流的影响"],"answer":1,"analysis":"东亚季风的根本原因是海陆热力性质差异：
+冬季：陆地降温快→高压→气流向海洋吹→西北风
+夏季：陆地升温快→低压→气流从海洋吹→东南风
+选B。（南亚季风受气压带风带移动影响较大，东亚主要受海陆差异影响）","tip":"🔑 东亚季风=海陆热力差异；南亚季风=海陆差异+气压带风带移动。","knowledgePoints":["季风","海陆热力差异","风向"],"type":"choice"},{"id":"geo_006","subject":"geography","topic":"人口问题","difficulty":"基础","source":"高考基础","text":"下列关于人口老龄化问题的说法，正确的是：","options":["A. 老龄化只出现在发达国家","B. 老龄化会导致劳动力减少、社会负担加重","C. 解决老龄化的根本措施是增加移民","D. 老龄化不影响经济发展"],"answer":1,"analysis":"人口老龄化带来的问题：
+①劳动力减少，生产力下降
+②社会养老负担加重
+③消费需求结构改变
+B正确。我国已进入老龄化社会，不只是发达国家问题（A错）。","tip":"🔑 老龄化影响：劳动力↓、养老负担↑、消费需求变化。应对：延迟退休、鼓励生育、完善养老制度。","knowledgePoints":["人口老龄化","人口问题","人口政策"],"type":"choice"},{"id":"geo_007","subject":"geography","topic":"工业区位","difficulty":"进阶","source":"高考模拟","text":"硅谷高新技术产业集中的最主要区位因素是：","options":["A. 原料丰富","B. 劳动力廉价","C. 科技水平高（高校密集）","D. 交通运输便利"],"answer":2,"analysis":"硅谷发展的核心优势是附近斯坦福大学等高校提供的科技支持和高素质人才。高新技术产业的主要区位因素是科技水平，选C。
+硅谷特点：科技人才密集、环境优美、气候宜人、靠近军事订货大客户。","tip":"🔑 不同工业区位主导因素：硅谷=科技；钢铁=原料/市场；纺织=劳动力；食品=原料/市场。","knowledgePoints":["工业区位","高新技术产业","硅谷"],"type":"choice"},{"id":"geo_008","subject":"geography","topic":"河流地貌","difficulty":"进阶","source":"2023全国卷","text":"河流在弯曲处，侵蚀和堆积规律是：","options":["A. 凸岸侵蚀、凹岸堆积","B. 凹岸侵蚀、凸岸堆积","C. 两岸侵蚀程度相同","D. 取决于河流流速"],"answer":1,"analysis":"河流弯曲处，由于惯性和离心力，水流偏向凹岸（外侧），流速快→侵蚀；凸岸（内侧）流速慢→堆积。选B。
+应用：三角洲建在凸岸（沉积物多）；港口建在凹岸（水深）；桥梁选在河道窄处。","tip":"🔑 口诀：凹岸侵蚀（冲刷，水深），凸岸堆积（沙洲，水浅）。凹=外侧，凸=内侧。","knowledgePoints":["河流地貌","侵蚀堆积","凹岸凸岸"],"type":"choice"},{"id":"geo_009","subject":"geography","type":"choice","topic":"板块构造","difficulty":"基础","source":"高考基础","text":"喜马拉雅山脉的形成原因是：","options":["A. 亚欧板块与太平洋板块碰撞挤压","B. 印度洋板块与亚欧板块碰撞挤压","C. 非洲板块与亚欧板块分离","D. 印度洋板块向亚欧板块俯冲消亡"],"answer":1,"analysis":"喜马拉雅山脉由印度洋板块（印度次大陆）向北移动，与亚欧板块碰撞挤压隆起形成，是世界最高山脉，仍在缓慢上升。选B。","tip":"🔑 碰撞挤压→山脉或海沟；张裂分离→裂谷或海洋。喜马拉雅=印度洋板块+亚欧板块","knowledgePoints":["板块构造","地貌成因"]},{"id":"geo_010","subject":"geography","type":"choice","topic":"洋流","difficulty":"进阶","source":"2022全国卷","text":"北大西洋暖流对西欧气候的影响是：","options":["A. 降低气温，增加降水","B. 升高气温，减少降水","C. 升高气温，增加降水","D. 降低气温，减少降水"],"answer":2,"analysis":"北大西洋暖流从低纬流向高纬，水温高于流经海域，对沿岸气候的影响：升温增湿（增加降水）。这使西欧形成温带海洋性气候，冬暖夏凉，降水均匀。选C。","tip":"🔑 暖流：增温增湿；寒流：降温减湿。北大西洋暖流→西欧温带海洋性气候","knowledgePoints":["洋流","气候影响"]},{"id":"geo_011","subject":"geography","type":"choice","topic":"农业区位","difficulty":"基础","source":"高考基础","text":"下列影响农业生产的因素中，属于社会经济因素的是：","options":["A. 地形平坦","B. 土壤肥沃","C. 市场需求","D. 气候温暖湿润"],"answer":2,"analysis":"社会经济因素包括：市场、交通、政策、劳动力、技术、资金等。市场需求C是社会经济因素。ABD均是自然因素（地形、土壤、气候）。","tip":"🔑 农业区位：自然因素（气候地形土壤水源）；社会经济因素（市场交通政策劳动力）","knowledgePoints":["农业区位","社会经济因素"]},{"id":"geo_012","subject":"geography","type":"choice","topic":"人口迁移","difficulty":"基础","source":"高考基础","text":"改革开放以来，我国人口大量从中西部流向东部沿海城市，其最主要原因是：","options":["A. 东部沿海气候更适宜居住","B. 东部沿海就业机会多，收入高","C. 中西部地区自然灾害多","D. 国家政策强制人口向东部迁移"],"answer":1,"analysis":"经济因素是最主要的人口迁移原因。东部沿海经济发展快，就业机会多，收入高，吸引大量劳动力流入。选B。","tip":"🔑 人口迁移的最主要原因通常是经济因素（就业、收入），其次是政策、环境等","knowledgePoints":["人口迁移","经济因素"]},{"id":"geo_013","subject":"geography","type":"choice","topic":"城市化","difficulty":"进阶","source":"高考模拟","text":"城市化过程中，出现的主要环境问题不包括：","options":["A. 热岛效应","B. 水体污染","C. 土地荒漠化","D. 大气污染"],"answer":2,"analysis":"土地荒漠化是因过度放牧、开垦等造成的土地退化问题，主要发生在干旱半干旱地区的农村，不是城市化带来的问题。ABC都是城市化导致的环境问题。","tip":"🔑 城市化问题：热岛效应、内涝、噪声、大气水污染、交通拥挤。荒漠化是农村问题","knowledgePoints":["城市化","环境问题"]},{"id":"geo_014","subject":"geography","type":"fill","topic":"地理计算","difficulty":"进阶","source":"高考模拟","text":"北京（东经116°，北纬40°）时间为正午12时，请计算：
+（1）此时伦敦（0°经线）的区时是多少？
+（2）此时地球上与北京处于同一天的经度范围是？","answer":"（1）伦敦此时区时为4时（凌晨4点）
+（2）从西经60°到东经180°（即西四区到东十二区）","analysis":"（1）北京在东八区，伦敦在0时区，差8小时。北京12时-8小时=4时。
+（2）北京12时即东八区12时，国际日期变更线（东西十二区）为0时，所以向西推算0时在东西交界处12-12=西四区（西经60°）。同一天范围：西经60°至东经180°。","tip":"🔑 区时计算：东加西减。同一天范围：从某地0时经线到180°经线","knowledgePoints":["区时计算","日期分界"]},{"id":"geo_015","subject":"geography","type":"choice","topic":"自然带分布","difficulty":"基础","source":"高考基础","text":"从赤道到两极，自然带的分布规律体现的地域分异规律是：","options":["A. 从沿海到内陆的地域分异","B. 山地垂直地域分异","C. 由赤道到两极的地域分异","D. 非地带性规律"],"answer":2,"analysis":"从赤道到两极，随纬度增高，热量减少，自然带依次变化（热带雨林→热带草原→温带草原→苔原→冰原），体现由赤道到两极的地域分异，基础是热量，选C。","tip":"🔑 三大地域分异：纬度（热量）→赤道到两极；经度（水分）→沿海到内陆；高度（垂直）→山地","knowledgePoints":["自然带","地域分异规律"]}]};
+
+// ═══════════════════════════════════════════
+// SUBJECTS & CONFIG
+// ═══════════════════════════════════════════
+const SUBJECTS={chinese:{name:'语文',emoji:'📖',cls:'tc',color:'#D85A30'},math:{name:'数学',emoji:'📐',cls:'tm',color:'#7F77DD'},english:{name:'英语',emoji:'🔤',cls:'te',color:'#3A8CDD'},physics:{name:'物理',emoji:'⚛️',cls:'tp',color:'#1DA87A'},chemistry:{name:'化学',emoji:'🧪',cls:'th-tag',color:'#6BA81A'},geography:{name:'地理',emoji:'🌍',cls:'tg',color:'#C4861E'}};
+const DIFF_CLS={基础:'td-easy',进阶:'td-mid',高考:'td-hard'};
+const TYPE_LABELS={choice:'选择题',fill:'填空题',judge:'判断题',short:'简答题'};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+const S={
+  subject:'chinese',mode:'learn',
+  correct:0,wrong:0,streak:0,maxStreak:0,
+  qNum:1,roundDone:0,
+  answered:false,selectedOpt:-1,judgeAnswer:null,
+  currentQ:null,
+  subjectStats:{},
+  wrongQuestions:[],
+  allQ:{},qIdx:{},
+  examMode:'六科',examQuestions:[],examAnswers:{},examTimer:null,examTimeLeft:1800,
+  diagReport:null,
+  user:null,
+  wordIdx:0,wordToday:0,wordKnown:[],wordUnknown:[],
+  planTasks:[],planDone:[],
+  historyRates:[],
+  engTab:'word',
+  writingPrompts:[]
+};
+Object.keys(SUBJECTS).forEach(s=>{S.subjectStats[s]={c:0,w:0};S.qIdx[s]=0;});
+
+// ═══════════════════════════════════════════
+// WORDS DATABASE (高考3500词 精选)
+// ═══════════════════════════════════════════
+const WORDS=[
+  {en:'abandon',phonetic:'/əˈbændən/',cn:'v. 放弃；遗弃',example:'He abandoned his plan.'},
+  {en:'absence',phonetic:'/ˈæbsəns/',cn:'n. 缺席；不在',example:'His absence was noticed.'},
+  {en:'accomplish',phonetic:'/əˈkʌmplɪʃ/',cn:'v. 完成；实现',example:'She accomplished her goal.'},
+  {en:'accurate',phonetic:'/ˈækjərət/',cn:'adj. 准确的；精确的',example:'The report is accurate.'},
+  {en:'achieve',phonetic:'/əˈtʃiːv/',cn:'v. 实现；达到',example:'Work hard to achieve success.'},
+  {en:'adapt',phonetic:'/əˈdæpt/',cn:'v. 适应；改编',example:'We must adapt to change.'},
+  {en:'adequate',phonetic:'/ˈædɪkwət/',cn:'adj. 足够的；适当的',example:'The food supply is adequate.'},
+  {en:'admire',phonetic:'/ədˈmaɪər/',cn:'v. 钦佩；欣赏',example:'I admire her courage.'},
+  {en:'admit',phonetic:'/ədˈmɪt/',cn:'v. 承认；允许进入',example:'He admitted his mistake.'},
+  {en:'adopt',phonetic:'/əˈdɒpt/',cn:'v. 采用；收养',example:'They adopted a new strategy.'},
+  {en:'advance',phonetic:'/ədˈvɑːns/',cn:'v/n. 前进；进步',example:'Science continues to advance.'},
+  {en:'advantage',phonetic:'/ədˈvɑːntɪdʒ/',cn:'n. 优势；有利条件',example:'Exercise has many advantages.'},
+  {en:'affect',phonetic:'/əˈfekt/',cn:'v. 影响；感动',example:'Weather affects our mood.'},
+  {en:'afford',phonetic:'/əˈfɔːrd/',cn:'v. 负担得起；提供',example:'Can you afford the price?'},
+  {en:'ambitious',phonetic:'/æmˈbɪʃəs/',cn:'adj. 有雄心的；渴望成功的',example:'She is ambitious and hardworking.'},
+  {en:'analyze',phonetic:'/ˈænəlaɪz/',cn:'v. 分析；解析',example:'We need to analyze the data.'},
+  {en:'announce',phonetic:'/əˈnaʊns/',cn:'v. 宣布；公告',example:'The winner was announced.'},
+  {en:'anxious',phonetic:'/ˈæŋkʃəs/',cn:'adj. 焦虑的；渴望的',example:'She felt anxious about the exam.'},
+  {en:'appreciate',phonetic:'/əˈpriːʃieɪt/',cn:'v. 欣赏；感谢；升值',example:'I appreciate your help.'},
+  {en:'approach',phonetic:'/əˈprəʊtʃ/',cn:'v/n. 接近；方法',example:'A new approach is needed.'}
+];
+
+// ═══════════════════════════════════════════
+// GRAMMAR HANDBOOK
+// ═══════════════════════════════════════════
+const GRAMMAR_DATA=[
+  {title:'时态总览',content:'英语有16种时态，高考常考8种：\n① 一般现在时：do/does（习惯/事实）\n② 一般过去时：did（过去发生）\n③ 一般将来时：will do（将来）\n④ 现在进行时：am/is/are doing（正在进行）\n⑤ 过去进行时：was/were doing（过去某时正进行）\n⑥ 现在完成时：have/has done（对现在有影响）\n⑦ 过去完成时：had done（过去的过去）\n⑧ 过去将来时：would do（过去视角的将来）'},
+  {title:'定语从句',content:'先行词+关系词+从句\n人：who/whom/whose/that\n物：which/whose/that\n地方：where（=介词+which）\n时间：when（=介词+which）\n原因：why（=for which）\n\n限制性定语从句（无逗号）vs 非限制性（有逗号，不用that）'},
+  {title:'虚拟语气',content:'与现在相反：If+过去式，would/could/might+do\n与过去相反：If+had done，would/could/might+have done\n与将来相反：If+were to/should+do，would+do\n\n常见结构：\n• wish/if only+过去式（与现在相反）\n• wish+had done（与过去相反）\n• It is time that+过去式'},
+  {title:'非谓语动词',content:'不定式 to do：目的/将来/某些动词后\n动名词 doing：主语/宾语/介词后\n分词：现在分词（主动/进行）；过去分词（被动/完成）\n\n记忆：want/hope/plan/decide后+to do\nmind/enjoy/finish/avoid后+doing\nsee/hear/watch+sb+do（全过程）/doing（进行中）'},
+  {title:'倒装句',content:'完全倒装：主谓完全颠倒\n• There be句型\n• 地点/方向副词开头：Here comes the bus.\n\n部分倒装：助动词+主语+谓语\n• 否定词开头：Never have I seen...\n• Only开头：Only then did I realize...\n• So/Neither开头：So do I. Neither can she.'},
+  {title:'情态动词',content:'must：必须（主观），一定（推测）\nshould：应该，竟然（表惊讶）\nmay/might：可能，允许\ncan/could：能够，可能（疑问/否定推测）\nneed：需要（情态）vs need to（实义）\n\n推测用法（现在）：must be > should be > may be > might be\n推测用法（过去）：must have done > may have done'}
+];
+
+// ═══════════════════════════════════════════
+// KNOWLEDGE POINTS MAP
+// ═══════════════════════════════════════════
+const KP_MAP={
+  chinese:['文言文实词','文言虚词','诗歌鉴赏','现代文阅读','古诗文默写','名著阅读','语言文字','修辞手法','作文立意','文化常识'],
+  math:['函数与导数','三角函数','数列','向量','解析几何','概率统计','不等式','集合','立体几何','复数'],
+  english:['阅读理解','完形填空','语法填空','定语从句','时态语法','非谓语动词','虚拟语气','词汇辨析','写作','听力'],
+  physics:['牛顿第二定律','电磁感应','动量守恒','机械能守恒','简谐运动','电场力','光的折射','热学','波动','原子核'],
+  chemistry:['氧化还原反应','化学平衡','电化学','有机化学','元素周期律','溶液pH','Na₂O₂性质','酸碱中和','气体制备','化学计算'],
+  geography:['时区计算','大气环流','季风气候','等高线判读','全球气候变化','工业区位','河流地貌','人口问题','城市化','农业区位']
+};
+
+// WRITING PROMPTS
+const WRITING_PROMPTS=[
+  '假设你是李华，你的英国朋友Tom想了解中国的春节。请给他写一封邮件，介绍春节的习俗和你家过春节的方式。（100-120词）',
+  '你的学校正在举办英语演讲比赛，主题是"The Importance of Reading"（阅读的重要性）。请写一篇演讲稿。（100-120词）',
+  '假设你是李华，你在图书馆捡到了一个钱包，请写一则寻物启事（Lost and Found Notice），说明情况并联系方式。（80-100词）',
+  '请以"My Dream School Life"为题，写一篇英语短文，描述你理想中的高中生活。（100-120词）',
+  '你的朋友正在为选择文理科而烦恼，请用英文给他写一封建议信，说明如何做出选择。（100-120词）'
+];
+
+// ═══════════════════════════════════════════
+// LOAD QUESTIONS
+// ═══════════════════════════════════════════
+async function loadAllQ(){
+  Object.keys(SUBJECTS).forEach(s=>{S.allQ[s]=[...(INLINE_QUESTIONS[s]||[])];});
+  try{
+    await Promise.all(Object.keys(SUBJECTS).map(async s=>{
+      try{
+        const r=await fetch('./questions/'+s+'.json');
+        if(r.ok){const d=await r.json();if(d&&d.length>S.allQ[s].length)S.allQ[s]=d;}
+      }catch(e){}
+    }));
+  }catch(e){}
+  loadAIQuestions();// 加载历史AI生成题
+  loadQ();
+}
+function updateProg(){const pct=Math.round(S.roundDone/10*100);document.getElementById('prog-f').style.width=pct+'%';document.getElementById('prog-t').textContent=S.roundDone+' / 10';}
+
+// ═══════════════════════════════════════════
+// SUBMIT ANSWER
+// ═══════════════════════════════════════════
+async function submitAns(){
+  if(S.answered)return;
+  const q=S.currentQ;if(!q)return;
+  const type=q.type||'choice';
+  let ok=false,userAnswer='';
+  if(type==='choice'){
+    if(S.selectedOpt===-1){shakeEl(document.getElementById('btn-sub'));return;}
+    ok=S.selectedOpt===q.answer;userAnswer=q.options?.[S.selectedOpt]||'';
+  }else if(type==='fill'){
+    const v=document.getElementById('fill-inp').value.trim();
+    if(!v){shakeEl(document.getElementById('fill-inp'));return;}
+    userAnswer=v;
+    ok=v===q.answer||v.includes(q.answer)||q.answer?.includes(v);
+    const fi=document.getElementById('fill-inp');fi.disabled=true;fi.className='fill-inp '+(ok?'correct-fill':'wrong-fill');
+  }else if(type==='judge'){
+    if(S.judgeAnswer===null){shakeEl(document.getElementById('judge-wrap'));return;}
+    userAnswer=S.judgeAnswer?'正确':'错误';ok=userAnswer===q.answer;
+    document.getElementById('jbtn-t').disabled=true;document.getElementById('jbtn-f').disabled=true;
+  }else if(type==='short'){
+    const v=document.getElementById('short-inp').value.trim();
+    if(!v){shakeEl(document.getElementById('short-inp'));return;}
+    userAnswer=v;ok=true;// AI grades short answers
+  }
+
+  S.answered=true;S.roundDone=Math.min(S.roundDone+1,10);updateProg();
+  if(type==='choice'){
+    document.querySelectorAll('.opt').forEach((el,i)=>{el.classList.add('disabled');if(i===q.answer)el.classList.add('correct');else if(i===S.selectedOpt&&!ok)el.classList.add('wrong');});
+  }
+
+  if(ok&&type!=='short'){
+    S.correct++;S.streak++;if(S.streak>S.maxStreak)S.maxStreak=S.streak;
+    S.subjectStats[S.subject].c++;updateWrongBook(q,true);if(S.streak>=3)showStreakPop();
+  }else if(type!=='short'){
+    S.wrong++;S.streak=0;S.subjectStats[S.subject].w++;addToWrongBook(q);updateWrongBook(q,false);
+  }
+  updateHeader();updateWrongBadge();
+  document.getElementById('btn-sub').style.display='none';document.getElementById('btn-next').style.display='';
+  const loader=document.getElementById('aiload');loader.classList.add('show');
+
+  let analysis=null;
+  try{
+    const r=await fetch('./api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:q,selectedAnswer:S.selectedOpt,isCorrect:ok,subject:S.subject,userAnswer,studentHistory:{weakTopics:getWeakTopics(S.subject),rate:getRateForSubject(S.subject)}})});
+    const d=await r.json();if(d.success)analysis=d.analysis;
+  }catch(e){}
+  loader.classList.remove('show');
+  if(!analysis)analysis={result:ok?'correct':'wrong',headline:ok?'答对了！':'答错了，看看解析！',why_correct:q.analysis||q.answer_short||'',steps:[{step:1,title:'解析',content:q.analysis||q.answer_short||'',formula:''}],why_wrong:'',distractors:[],memory_tip:q.tip||'',related_knowledge:q.knowledgePoints||[],encouragement:'继续加油！'};
+  renderAnalysis(analysis,ok,type);
+  saveState();renderKMap();
+}
+function nextQ(){loadQ();}
+
+// ═══════════════════════════════════════════
+// RENDER ANALYSIS
+// ═══════════════════════════════════════════
+function renderAnalysis(a,isCorrect,type){
+  const abox=document.getElementById('abox');
+  document.getElementById('abox-hdr').className='abox-hdr '+(isCorrect?'correct':'wrong');
+  document.getElementById('abox-hl').textContent=a.headline||'';
+  let html='';
+  if(a.why_correct)html+=`<div class="asec"><div class="asec-title">💡 核心解析</div><div class="asec-content">${escHtml(a.why_correct)}</div></div>`;
+  if(a.steps&&a.steps.length){
+    let sh='<div class="steps-list">';
+    a.steps.forEach(s=>{sh+=`<div class="step-item"><div class="step-num">${s.step}</div><div class="step-content"><div class="step-title">${escHtml(s.title||'')}</div><div class="step-text">${escHtml(s.content||'')}</div>${s.formula?`<div class="step-formula">${escHtml(s.formula)}</div>`:''}</div></div>`;});
+    sh+='</div>';html+=`<div class="asec"><div class="asec-title">📋 解题步骤</div>${sh}</div>`;
+  }
+  if(!isCorrect&&a.why_wrong)html+=`<div class="asec"><div class="asec-title">❓ 为什么答错了</div><div class="asec-content">${escHtml(a.why_wrong)}</div></div>`;
+  if(a.memory_tip)html+=`<div class="tip-hl">${escHtml(a.memory_tip)}</div>`;
+  if(a.encouragement)html+=`<div class="enc-text">${escHtml(a.encouragement)}</div>`;
+  document.getElementById('abox-body').innerHTML=html;
+  abox.classList.add('show');renderMath();
+}
+
+// ═══════════════════════════════════════════
+// SHORT ANSWER WORD COUNT
+// ═══════════════════════════════════════════
+document.getElementById('short-inp').addEventListener('input',function(){document.getElementById('word-count').textContent=this.value.length+' 字';});
+
+// ═══════════════════════════════════════════
+// WRONG BOOK
+// ═══════════════════════════════════════════
+function addToWrongBook(q){const exists=S.wrongQuestions.find(w=>w.q.id===q.id);if(!exists)S.wrongQuestions.push({q,wrongCount:1,correctStreak:0,mastered:false,nextReview:Date.now()});else{exists.wrongCount++;exists.correctStreak=0;exists.mastered=false;}}
+function updateWrongBook(q,correct){const item=S.wrongQuestions.find(w=>w.q.id===q.id);if(!item)return;if(correct){item.correctStreak++;if(item.correctStreak>=3)item.mastered=true;}else{item.correctStreak=0;item.mastered=false;}}
+function renderWrongBook(){
+  const el=document.getElementById('wrongbook-content');
+  const active=S.wrongQuestions.filter(w=>!w.mastered);
+  const mastered=S.wrongQuestions.filter(w=>w.mastered);
+  if(!S.wrongQuestions.length){el.innerHTML='<div class="wrong-empty"><div style="font-size:40px;margin-bottom:12px">🎉</div><div style="font-size:15px;font-weight:500;margin-bottom:6px">错题本是空的</div><div style="font-size:13px;color:var(--text3)">答题答错后，题目会自动记录在这里</div></div>';return;}
+  let html='';
+  if(active.length){
+    html+=`<div class="sec-title" style="margin-bottom:10px">待攻克 (${active.length}题)</div><div class="wrong-list">`;
+    active.forEach((w,i)=>{
+      const sc=SUBJECTS[w.q.subject]||SUBJECTS.chinese;
+      html+=`<div class="wrong-item" onclick="practiceWrongItem(${i})">
+        <div class="wi-top"><div class="wi-topic">${sc.emoji} ${escHtml(w.q.topic||'综合')}</div>
+        <div style="display:flex;gap:6px;align-items:center"><span class="tag ${sc.cls}" style="font-size:10px">${sc.name}</span><span class="wi-count">错${w.wrongCount}次</span><span style="font-size:11px;color:var(--green)">连对${w.correctStreak}/3</span></div></div>
+        <div class="wi-text">${escHtml(w.q.text||'')}</div>
+        <div class="wi-footer"><span class="tag ${DIFF_CLS[w.q.difficulty]||'td-easy'}">${w.q.difficulty||'基础'}</span><span class="tag ttype">${TYPE_LABELS[w.q.type]||'选择题'}</span></div>
+      </div>`;
+    });html+='</div>';
+  }
+  if(mastered.length){
+    html+=`<div class="sec-title" style="margin-top:16px;margin-bottom:10px">已掌握 (${mastered.length}题)</div><div class="wrong-list">`;
+    mastered.forEach(w=>{const sc=SUBJECTS[w.q.subject]||SUBJECTS.chinese;html+=`<div class="wrong-item wi-mastered"><div class="wi-top"><div class="wi-topic">${sc.emoji} ${escHtml(w.q.topic||'综合')}</div><span class="mastered-badge">✓ 已掌握</span></div><div class="wi-text">${escHtml(w.q.text||'')}</div></div>`;});
+    html+='</div>';
+  }
+  el.innerHTML=html;
+}
+function practiceWrongItem(idx){
+  const item=S.wrongQuestions.filter(w=>!w.mastered)[idx];if(!item)return;
+  S.subject=item.q.subject;S.mode='wrong';
+  const sOrder=['chinese','math','english','physics','chemistry','geography'];
+  document.querySelectorAll('.sbtn').forEach(b=>b.classList.remove('active'));
+  const si=sOrder.indexOf(S.subject);if(document.querySelectorAll('.sbtn')[si])document.querySelectorAll('.sbtn')[si].classList.add('active');
+  document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.mbtn')[3].classList.add('active');
+  gotoView('practice',document.querySelectorAll('.ntab')[0]);
+  S.currentQ=item.q;loadQ();
+}
+function startWrongPractice(){S.mode='wrong';document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.mbtn')[3].classList.add('active');gotoView('practice',document.querySelectorAll('.ntab')[0]);loadQ();}
+
+// ═══════════════════════════════════════════
+// ENGLISH SPECIAL
+// ═══════════════════════════════════════════
+function setEngTab(tab,el){
+  S.engTab=tab;
+  document.querySelectorAll('[id^="eng-tab-"]').forEach(b=>b.classList.remove('active'));el.classList.add('active');
+  document.getElementById('eng-word-panel').style.display=tab==='word'?'block':'none';
+  document.getElementById('eng-write-panel').style.display=tab==='write'?'block':'none';
+  document.getElementById('eng-grammar-panel').style.display=tab==='grammar'?'block':'none';
+  if(tab==='write')loadWritingPrompt();
+  if(tab==='grammar')renderGrammar();
+}
+
+let wordRevealed=false;
+function loadWord(){
+  const w=WORDS[S.wordIdx%WORDS.length];
+  document.getElementById('word-en').textContent=w.en;
+  document.getElementById('word-phonetic').textContent=w.phonetic;
+  document.getElementById('word-cn').textContent=w.cn;
+  document.getElementById('word-example').innerHTML=`"${w.example}"`;
+  document.getElementById('word-reveal').style.display='none';
+  document.getElementById('reveal-btn').textContent='显示释义';
+  wordRevealed=false;
+  document.getElementById('word-progress').textContent=`单词 ${(S.wordIdx%WORDS.length)+1} / ${WORDS.length}`;
+}
+function toggleWordReveal(){
+  wordRevealed=!wordRevealed;
+  document.getElementById('word-reveal').style.display=wordRevealed?'block':'none';
+  document.getElementById('reveal-btn').textContent=wordRevealed?'隐藏释义':'显示释义';
+}
+function wordResult(result){
+  if(result==='know')S.wordKnown.push(WORDS[S.wordIdx%WORDS.length].en);
+  else if(result==='dontknow')S.wordUnknown.push(WORDS[S.wordIdx%WORDS.length].en);
+  S.wordIdx++;S.wordToday++;
+  document.getElementById('word-today').textContent=S.wordToday;
+  loadWord();saveState();
+}
+function loadWritingPrompt(){
+  const p=WRITING_PROMPTS[Math.floor(Math.random()*WRITING_PROMPTS.length)];
+  document.getElementById('writing-prompt').textContent=p;
+  document.getElementById('writing-inp').value='';
+  document.getElementById('writing-word-count').textContent='0 词';
+  document.getElementById('writing-result').style.display='none';
+}
+function updateWordCount(){const words=document.getElementById('writing-inp').value.trim().split(/\s+/).filter(w=>w.length>0);document.getElementById('writing-word-count').textContent=words.length+' 词';}
+function loadNewWritingPrompt(){loadWritingPrompt();}
+async function submitWriting(){
+  const text=document.getElementById('writing-inp').value.trim();
+  if(!text){alert('请先写一篇作文再提交');return;}
+  const loader=document.getElementById('writing-loader');loader.classList.add('show');
+  const resultEl=document.getElementById('writing-result');resultEl.style.display='none';
+  let feedback='';
+  try{
+    const r=await fetch('./api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:{text:'英语作文批改：'+document.getElementById('writing-prompt').textContent,type:'writing'},selectedAnswer:-1,isCorrect:true,subject:'english',userAnswer:text})});
+    const d=await r.json();if(d.success&&d.analysis)feedback=typeof d.analysis==='string'?d.analysis:d.analysis.why_correct||'';
+  }catch(e){}
+  loader.classList.remove('show');
+  if(!feedback)feedback='作文批改功能需要DeepSeek API连接，请确认API密钥已配置。\n\n参考要点：\n① 内容是否切题（25%）\n② 语言是否准确（25%）\n③ 结构是否清晰（25%）\n④ 词汇是否丰富（25%）';
+  resultEl.style.display='block';
+  resultEl.innerHTML=`<div class="sec-title">✍️ AI批改结果</div><div style="font-size:14px;line-height:1.9;white-space:pre-wrap;color:var(--text)">${escHtml(feedback)}</div>`;
+}
+function renderGrammar(){
+  const el=document.getElementById('grammar-content');
+  el.innerHTML=GRAMMAR_DATA.map(g=>`
+    <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+      <div style="font-size:13px;font-weight:500;color:var(--accent);margin-bottom:8px">${escHtml(g.title)}</div>
+      <div style="font-size:13px;line-height:1.9;white-space:pre-wrap;color:var(--text2)">${escHtml(g.content)}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// KNOWLEDGE MAP
+// ═══════════════════════════════════════════
+function renderKMap(){
+  const el=document.getElementById('kmap-content');
+  const colors={chinese:'#D85A30',math:'#7F77DD',english:'#3A8CDD',physics:'#1DA87A',chemistry:'#6BA81A',geography:'#C4861E'};
+  let html='';
+  Object.keys(SUBJECTS).forEach(s=>{
+    const sc=SUBJECTS[s];const kps=KP_MAP[s]||[];
+    const st=S.subjectStats[s];const total=st.c+st.w;
+    html+=`<div class="kmap-subj"><div class="kmap-subj-title" style="color:${colors[s]}">${sc.emoji} ${sc.name}</div><div class="kmap-grid">`;
+    kps.forEach(kp=>{
+      const wrongForKP=S.wrongQuestions.filter(w=>w.q.subject===s&&(w.q.knowledgePoints||[]).includes(kp));
+      const totalForKP=total>0?Math.max(1,Math.floor(total/kps.length)):0;
+      const wrongCount=wrongForKP.length;
+      const pct=totalForKP>0?Math.max(0,Math.round((1-wrongCount/totalForKP)*100)):50;
+      const cls=pct>=70?'km-master':pct>=40?'km-mid':'km-weak';
+      const fillColor=pct>=70?'var(--green)':pct>=40?'var(--accent2)':'var(--red)';
+      html+=`<div class="kmap-item ${cls}" onclick="practiceKP('${s}','${kp}')">
+        <div class="kmap-name">${escHtml(kp)}</div>
+        <div class="kmap-bar"><div class="kmap-fill" style="width:${pct}%;background:${fillColor}"></div></div>
+        <div class="kmap-pct">${total>0?pct+'%':'未练习'}</div>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  el.innerHTML=html;
+}
+function practiceKP(subject,kp){
+  S.subject=subject;S.mode='weak';
+  const sOrder=['chinese','math','english','physics','chemistry','geography'];
+  document.querySelectorAll('.sbtn').forEach(b=>b.classList.remove('active'));
+  const si=sOrder.indexOf(subject);if(document.querySelectorAll('.sbtn')[si])document.querySelectorAll('.sbtn')[si].classList.add('active');
+  document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.mbtn')[1].classList.add('active');
+  gotoView('practice',document.querySelectorAll('.ntab')[0]);loadQ();
+}
+
+// ═══════════════════════════════════════════
+// DIAGNOSIS
+// ═══════════════════════════════════════════
+async function runDiagnosis(){
+  const el=document.getElementById('diag-content');
+  el.innerHTML='<div style="text-align:center;padding:30px;color:var(--text3)"><div class="dots" style="justify-content:center;margin-bottom:10px"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>AI正在分析你的学习情况...</div>';
+  const total=S.correct+S.wrong;const rate=total>0?Math.round(S.correct/total*100):0;
+  try{
+    const r=await fetch('./api/diagnose',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({stats:{total,correct:S.correct,rate,maxStreak:S.maxStreak},wrongQuestions:S.wrongQuestions.map(w=>w.q),subjectStats:S.subjectStats})});
+    const d=await r.json();if(d.success){S.diagReport=d.report;renderDiagReport(d.report);}else throw new Error('fail');
+  }catch(e){el.innerHTML='<div style="text-align:center;padding:30px;color:var(--text3)">分析失败，请确认已配置DeepSeek API密钥后重试。</div>';}
+}
+function renderDiagReport(r){
+  if(!r)return;
+  const el=document.getElementById('diag-content');
+  let html=`<div style="background:linear-gradient(135deg,rgba(232,89,60,.12),rgba(242,166,35,.08));border:1px solid rgba(232,89,60,.2);border-radius:14px;padding:18px;margin-bottom:12px">
+    <div style="font-size:11px;color:var(--accent);font-weight:500;margin-bottom:6px">综合水平：${r.overall_level||'评估中'}</div>
+    <div style="font-size:14px;line-height:1.8">${escHtml(r.overall_comment||'')}</div>
+    ${r.encouragement?`<div style="font-size:13px;color:var(--text2);margin-top:8px;font-style:italic">"${escHtml(r.encouragement)}"</div>`:''}
+  </div>`;
+  if(r.weak_subjects&&r.weak_subjects.length){
+    html+=`<div class="sec-title" style="margin-bottom:10px">各科诊断</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">`;
+    r.weak_subjects.forEach(s=>{
+      const color=SUBJECTS[s.subject]?.color||'var(--accent)';
+      html+=`<div class="card" style="padding:13px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-size:13px;font-weight:500">${SUBJECTS[s.subject]?.emoji||''} ${escHtml(s.subject_cn||s.subject)}</div>
+        <div style="font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;color:${s.rate<40?'var(--red)':s.rate<70?'var(--accent2)':'var(--green)'}">${s.rate||0}%</div>
+      </div><div style="height:4px;background:var(--bg5);border-radius:2px;overflow:hidden;margin-bottom:8px"><div style="height:100%;width:${s.rate||0}%;background:${color};border-radius:2px"></div></div>
+      ${(s.key_issues||[]).map(i=>`<div style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px">• ${escHtml(i)}</div>`).join('')}
+      </div>`;
+    });html+='</div>';
+  }
+  if(r.study_plan){
+    const p=r.study_plan;
+    html+=`<div class="card" style="margin-bottom:12px"><div class="sec-title">📅 本周学习计划</div>
+      ${(p.this_week||[]).map((t,i)=>`<div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;margin-bottom:8px"><div style="width:20px;height:20px;border-radius:50%;background:rgba(232,89,60,.15);color:var(--accent);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0">${i+1}</div><div>${escHtml(t)}</div></div>`).join('')}
+      <div style="display:flex;gap:10px;margin-top:10px">
+        <div style="flex:1;background:var(--bg3);border-radius:8px;padding:10px;text-align:center"><div style="font-size:20px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent)">${p.daily_quota?.questions||20}</div><div style="font-size:11px;color:var(--text3);margin-top:2px">每日题目</div></div>
+        <div style="flex:1;background:var(--bg3);border-radius:8px;padding:10px;text-align:center"><div style="font-size:20px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent)">${p.daily_quota?.time_minutes||30}min</div><div style="font-size:11px;color:var(--text3);margin-top:2px">每日时间</div></div>
+      </div>
+      ${p.expected_improvement?`<div style="font-size:12px;color:var(--green);margin-top:10px;text-align:center">${escHtml(p.expected_improvement)}</div>`:''}
+    </div>`;
+  }
+  if(r.next_action)html+=`<div class="card" style="background:rgba(232,89,60,.07);border-color:rgba(232,89,60,.2)"><div style="font-size:11px;color:var(--accent);font-weight:500;margin-bottom:6px">🚀 现在最该做的一件事</div><div style="font-size:14px;font-weight:500">${escHtml(r.next_action)}</div></div>`;
+  el.innerHTML=html;
+}
+
+// ═══════════════════════════════════════════
+// EXAM
+// ═══════════════════════════════════════════
+let examMode='六科';
+function selExamMode(el,mode){document.querySelectorAll('#exam-start .mbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');examMode=mode;}
+async function startExam(){
+  const btn=document.getElementById('exam-start-btn');btn.disabled=true;btn.textContent='AI正在出题，请稍候...';
+  const weakTopics=[];Object.keys(S.subjectStats).forEach(s=>{const st=S.subjectStats[s];if(st.w>st.c)weakTopics.push(...getWeakTopics(s));});
+  try{
+    const r=await fetch('./api/exam',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:examMode,weakTopics:weakTopics.slice(0,5),existingIds:[]})});
+    const d=await r.json();
+    if(d.success&&d.exam){S.examQuestions=d.exam.questions||[];S.examAnswers={};startExamUI();}else throw new Error('fail');
+  }catch(e){
+    S.examQuestions=[];Object.keys(SUBJECTS).forEach(s=>{const pool=S.allQ[s]||[];S.examQuestions.push(...pool.slice(0,3));});
+    shuffle(S.examQuestions);S.examQuestions=S.examQuestions.slice(0,18);S.examAnswers={};startExamUI();
+  }
+  btn.disabled=false;btn.textContent='开始生成试卷';
+}
+function startExamUI(){
+  document.getElementById('exam-start').style.display='none';
+  document.getElementById('exam-active').style.display='block';
+  document.getElementById('exam-result').style.display='none';
+  S.examTimeLeft=1800;if(S.examTimer)clearInterval(S.examTimer);
+  S.examTimer=setInterval(()=>{S.examTimeLeft--;const m=Math.floor(S.examTimeLeft/60);const s=S.examTimeLeft%60;const el=document.getElementById('exam-timer');el.textContent=`${m}:${s.toString().padStart(2,'0')}`;if(S.examTimeLeft<=300)el.classList.add('urgent');if(S.examTimeLeft<=0){clearInterval(S.examTimer);submitExam();}},1000);
+  renderExamQ();
+}
+function renderExamQ(){
+  const el=document.getElementById('exam-qlist');el.innerHTML='';
+  S.examQuestions.forEach((q,qi)=>{
+    const sc=SUBJECTS[q.subject]||SUBJECTS.chinese;
+    const div=document.createElement('div');div.className='qcard';
+    div.innerHTML=`<div class="qmeta"><div class="qtags"><span class="tag ${sc.cls}">${sc.emoji} ${sc.name}</span><span class="tag ttopic">${escHtml(q.topic||'')}</span></div><span class="qnum">第${qi+1}题</span></div>
+    ${q.passage?`<div class="passage">${escHtml(q.passage)}</div>`:''}
+    <div class="qtext">${escHtml(q.text)}</div>
+    <div class="opts" id="exam-opts-${qi}"></div>`;
+    el.appendChild(div);
+    (q.options||[]).forEach((opt,oi)=>{
+      const ob=document.createElement('div');ob.className='opt';
+      ob.innerHTML=`<span class="olabel">${String.fromCharCode(65+oi)}</span><span>${opt.replace(/^[A-D]\.\s*/,'')}</span>`;
+      ob.addEventListener('click',()=>{document.querySelectorAll(`#exam-opts-${qi} .opt`).forEach(b=>b.classList.remove('selected'));ob.classList.add('selected');S.examAnswers[qi]=oi;document.getElementById('exam-prog').textContent=`${Object.keys(S.examAnswers).length}/${S.examQuestions.length}`;});
+      document.getElementById('exam-opts-'+qi).appendChild(ob);
+    });
+  });renderMath();
+}
+function submitExam(){
+  if(S.examTimer)clearInterval(S.examTimer);
+  document.getElementById('exam-active').style.display='none';
+  const res=document.getElementById('exam-result');res.style.display='block';
+  let score=0,maxScore=0;const subjR={};
+  S.examQuestions.forEach((q,i)=>{const sc=q.score||5;maxScore+=sc;const s=q.subject;if(!subjR[s])subjR[s]={c:0,t:0};subjR[s].t++;if(S.examAnswers[i]===q.answer){score+=sc;subjR[s].c++;}});
+  const pct=maxScore>0?Math.round(score/maxScore*100):0;
+  const correctCount=Object.values(S.examAnswers).filter((a,i)=>a===S.examQuestions[i]?.answer).length;
+  let subjHtml=Object.entries(subjR).map(([s,st])=>{const sc=SUBJECTS[s]||{};const r=Math.round(st.c/st.t*100);return `<div class="rs"><div class="rs-n" style="color:${r>=70?'var(--green)':r>=40?'var(--accent2)':'var(--red)'}">${r}%</div><div class="rs-l">${sc.name||s}</div></div>`;}).join('');
+  let wrongHtml=S.examQuestions.filter((_,i)=>S.examAnswers[i]!==S.examQuestions[i]?.answer).map((q,i)=>{const sc=SUBJECTS[q.subject]||SUBJECTS.chinese;return `<div style="background:var(--bg3);border-radius:10px;padding:13px;margin-bottom:10px"><div style="font-size:12px;color:var(--red);margin-bottom:6px">❌ ${sc.name} · ${escHtml(q.topic||'')}</div><div style="font-size:14px;margin-bottom:8px;line-height:1.7">${escHtml(q.text)}</div><div style="font-size:12px;color:var(--green)">✓ 正确答案：${q.options?.[q.answer]||''}</div>${q.analysis?`<div style="font-size:12px;color:var(--text2);margin-top:8px;padding-top:8px;border-top:1px solid var(--border);line-height:1.7">${escHtml(q.analysis)}</div>`:''}</div>`;}).join('');
+  res.innerHTML=`<div class="card" style="text-align:center;padding:24px"><div style="width:90px;height:90px;border-radius:50%;margin:0 auto 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--accent)"><div style="font-size:26px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent)">${score}</div><div style="font-size:11px;color:var(--text3)">总分</div></div>
+  <div style="font-size:16px;font-weight:600;margin-bottom:6px">${pct>=80?'优秀！继续保持！':pct>=60?'良好，还有提升空间':pct>=40?'加油！需要强化练习':'继续努力，打好基础！'}</div>
+  <div style="font-size:13px;color:var(--text2);margin-bottom:16px">共${S.examQuestions.length}题，答对${correctCount}题，得${score}/${maxScore}分</div>
+  <div class="report-stats" style="grid-template-columns:repeat(${Object.keys(subjR).length},1fr)">${subjHtml}</div>
+  <button class="btn btn-p" style="width:100%;margin-top:12px" onclick="resetExam()">再来一次</button></div>
+  ${wrongHtml?`<div class="card" style="margin-top:12px"><div class="sec-title">错题解析</div>${wrongHtml}</div>`:'<div class="card" style="margin-top:12px;text-align:center;color:var(--green);padding:20px">全部答对！太棒了！🎉</div>'}`;
+  S.historyRates.push({date:new Date().toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'}),rate:pct});
+  if(S.historyRates.length>7)S.historyRates.shift();
+  saveState();
+}
+function resetExam(){document.getElementById('exam-start').style.display='block';document.getElementById('exam-active').style.display='none';document.getElementById('exam-result').style.display='none';document.getElementById('exam-timer').classList.remove('urgent');}
+
+// ═══════════════════════════════════════════
+// REPORT
+// ═══════════════════════════════════════════
+function renderReport(){
+  const total=S.correct+S.wrong;const rate=total>0?Math.round(S.correct/total*100):0;
+  const today=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('report-date').textContent='生成时间：'+today;
+  document.getElementById('report-stats').innerHTML=`
+    <div class="rs"><div class="rs-n" style="color:var(--green)">${S.correct}</div><div class="rs-l">累计答对</div></div>
+    <div class="rs"><div class="rs-n" style="color:var(--red)">${S.wrong}</div><div class="rs-l">累计答错</div></div>
+    <div class="rs"><div class="rs-n">${rate}%</div><div class="rs-l">总正确率</div></div>
+    <div class="rs"><div class="rs-n" style="color:var(--accent)">${S.maxStreak}</div><div class="rs-l">最高连对</div></div>`;
+  // Trend chart
+  const rates=S.historyRates.length>0?S.historyRates:[{date:'今日',rate:rate}];
+  const maxR=Math.max(...rates.map(r=>r.rate),1);
+  document.getElementById('trend-bars').innerHTML=rates.map(r=>`<div class="trend-bar" style="height:${Math.round(r.rate/maxR*46)+4}px;opacity:${r.rate>=60?1:.6}"></div>`).join('');
+  document.getElementById('trend-labels').innerHTML=rates.map(r=>`<span>${r.date}</span>`).join('');
+  // KP analysis
+  const colors={chinese:'#D85A30',math:'#7F77DD',english:'#3A8CDD',physics:'#1DA87A',chemistry:'#6BA81A',geography:'#C4861E'};
+  let kpHtml='';
+  Object.keys(SUBJECTS).forEach(s=>{
+    const sc=SUBJECTS[s];const st=S.subjectStats[s];const t=st.c+st.w;const r=t>0?Math.round(st.c/t*100):0;
+    kpHtml+=`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${sc.emoji} ${sc.name}</span><span style="font-family:'JetBrains Mono',monospace;color:${r>=70?'var(--green)':r>=40?'var(--accent2)':'var(--red)'}">${t>0?r+'%':'未练习'}</span></div><div style="height:6px;background:var(--bg5);border-radius:3px;overflow:hidden"><div style="height:100%;width:${r}%;background:${colors[s]};border-radius:3px;transition:width 1s"></div></div></div>`;
+  });
+  document.getElementById('report-kp').innerHTML=kpHtml;
+  // Advice
+  const advEl=document.getElementById('report-advice');
+  if(total===0)advEl.textContent='开始答题后，这里会显示个性化学习建议。';
+  else if(rate<40)advEl.textContent='⚠️ 基础还较薄弱，建议每天坚持做基础题，把错题本里的知识点逐一消化，打好基础再挑战难题。';
+  else if(rate<60)advEl.textContent='📈 有一定基础！建议切换到"专项突破"模式，重点攻克知识地图中标红的薄弱知识点。';
+  else if(rate<80)advEl.textContent='✨ 掌握情况不错！多做模拟试卷，提升解题速度和规范性。每道错题都要分析原因。';
+  else advEl.textContent='🏆 表现优秀！冲刺阶段多做综合题，注意时间分配。最大的敌人是粗心，每题做完要检查！';
+}
+
+// EXPORT
+function exportReport(type){
+  const total=S.correct+S.wrong;const rate=total>0?Math.round(S.correct/total*100):0;
+  const today=new Date().toLocaleDateString('zh-CN');
+  const content=`突破高考 · 学习报告
+生成日期：${today}
+═══════════════════════
+
+【总体情况】
+累计答题：${total} 题
+答对：${S.correct} 题
+答错：${S.wrong} 题
+总正确率：${rate}%
+最高连对：${S.maxStreak} 题
+
+【各科情况】
+${Object.keys(SUBJECTS).map(s=>{const sc=SUBJECTS[s];const st=S.subjectStats[s];const t=st.c+st.w;const r=t>0?Math.round(st.c/t*100):0;return `${sc.name}：${t>0?r+'% ('+t+'题)':'未练习'}`;}).join('\n')}
+
+【错题知识点】
+${[...new Set(S.wrongQuestions.map(w=>w.q.topic).filter(Boolean))].join('、')||'暂无'}
+
+【AI建议】
+${document.getElementById('report-advice').textContent}
+
+═══════════════════════
+本报告由 突破高考AI学习系统 自动生成`;
+  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=`学习报告_${today}.txt`;a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ═══════════════════════════════════════════
+// DASHBOARD & DAILY PLAN
+// ═══════════════════════════════════════════
+function renderDashboard(){
+  const total=S.correct+S.wrong;const rate=total>0?Math.round(S.correct/total*100):0;
+  document.getElementById('db-s').textContent=S.streak;
+  document.getElementById('db-c').textContent=S.correct;
+  document.getElementById('db-w').textContent=S.wrongQuestions.filter(w=>!w.mastered).length;
+  document.getElementById('db-r').textContent=total>0?rate+'%':'—';
+  // Subject bars
+  const colors={chinese:'#D85A30',math:'#7F77DD',english:'#3A8CDD',physics:'#1DA87A',chemistry:'#6BA81A',geography:'#C4861E'};
+  document.getElementById('subj-bars').innerHTML=Object.keys(SUBJECTS).map(s=>{
+    const sc=SUBJECTS[s];const st=S.subjectStats[s];const t=st.c+st.w;const r=t>0?Math.round(st.c/t*100):0;
+    return `<div class="sbar-row"><div class="sbar-info"><span>${sc.emoji} ${sc.name}</span><span style="font-family:'JetBrains Mono',monospace">${r}% (${t}题)</span></div><div class="sbar-track"><div class="sbar-fill" style="width:${r}%;background:${colors[s]}"></div></div></div>`;
+  }).join('');
+  // Daily plan
+  const now=new Date();document.getElementById('plan-date').textContent=now.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+  const defaultTasks=[{text:'完成今日20道刷题任务',done:false},{text:'复习错题本中的知识点',done:false},{text:'背诵5个英语单词',done:false},{text:'做一套模拟试卷（每周至少1次）',done:false}];
+  if(!S.planTasks.length||S.planTasks[0].date!==now.toDateString()){S.planTasks=defaultTasks.map(t=>({...t,date:now.toDateString()}));}
+  document.getElementById('plan-tasks').innerHTML=S.planTasks.map((t,i)=>`
+    <div class="plan-task ${t.done?'done-task':''}" id="pt-${i}">
+      <div class="plan-check ${t.done?'done':''}" onclick="toggleTask(${i})">${t.done?'✓':''}</div>
+      <div class="plan-task-text">${escHtml(t.text)}</div>
+    </div>`).join('');
+  // Advice
+  const advEl=document.getElementById('ai-advice');
+  if(total===0)advEl.textContent='开始答题，AI将根据你的表现给出个性化建议。';
+  else if(rate<40)advEl.textContent='⚠️ 基础薄弱，建议从基础巩固模式开始，每天30道题，优先消化错题本里的知识点。';
+  else if(rate<60)advEl.textContent='📈 有进步空间！用专项突破模式重点攻克薄弱知识点，配合知识地图找到最薄弱的环节。';
+  else if(rate<80)advEl.textContent='✨ 状态不错！开始做模拟试卷练习，提升答题速度和规范性，分析每道错题的根本原因。';
+  else advEl.textContent='🏆 非常优秀！保持这个状态，冲刺阶段注意综合训练和时间分配，别让粗心拖分！';
+}
+function toggleTask(i){S.planTasks[i].done=!S.planTasks[i].done;saveState();renderDashboard();}
+
+// ═══════════════════════════════════════════
+// AI AUTO GENERATE
+// ═══════════════════════════════════════════
+const genBusy=new Set();
+async function triggerAIGen(){
+  const s=S.subject;if(genBusy.has(s))return;genBusy.add(s);
+  document.getElementById('aigen-bar').classList.add('show');
+  const pool=S.allQ[s]||[];
+  try{
+    const r=await fetch('./api/generate',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({subject:s,topic:getWeakTopics(s)[0]||'综合',difficulty:getDiff(),exclude:pool.map(q=>q.id),count:5})});
+    const d=await r.json();
+    if(d.success&&d.questions?.length){
+      S.allQ[s].push(...d.questions);
+      // 💾 保存AI生成的题目到本地，下次打开还在
+      saveAIQuestions(s);
+    }
+  }catch(e){}
+  document.getElementById('aigen-bar').classList.remove('show');genBusy.delete(s);
+}
+function getWeakTopics(subject){return [...new Set(S.wrongQuestions.filter(w=>w.q.subject===subject).map(w=>w.q.topic).filter(Boolean))];}
+function getDiff(){return{learn:'基础',weak:'进阶',gaokao:'高考',wrong:'进阶'}[S.mode]||'基础';}
+function getRateForSubject(s){const st=S.subjectStats[s];const t=st.c+st.w;return t>0?Math.round(st.c/t*100):0;}
+
+// ═══════════════════════════════════════════
+// UI HELPERS
+// ═══════════════════════════════════════════
+function updateHeader(){const t=S.correct+S.wrong;document.getElementById('h-c').textContent=S.correct;document.getElementById('h-w').textContent=S.wrong;document.getElementById('h-r').textContent=t>0?Math.round(S.correct/t*100)+'%':'—';document.getElementById('h-s').textContent=S.streak;}
+function updateWrongBadge(){const n=S.wrongQuestions.filter(w=>!w.mastered).length;const el=document.getElementById('wrong-badge');if(n>0){el.style.display='inline';el.textContent=n;}else el.style.display='none';}
+function showStreakPop(){const el=document.createElement('div');el.className='streak-pop';el.textContent=`🔥 连对 ${S.streak} 题！太棒了！`;document.body.appendChild(el);setTimeout(()=>el.remove(),2300);}
+function shakeEl(el){el.style.animation='none';el.offsetHeight;el.style.animation='shake .3s ease';setTimeout(()=>el.style.animation='',300);}
+function setSubject(s,el){S.subject=s;S.roundDone=0;document.querySelectorAll('.sbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');loadQ();}
+function setMode(m,el){S.mode=m;S.roundDone=0;document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');loadQ();}
+function gotoView(v,triggerEl){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('active'));
+  if(triggerEl)triggerEl.classList.add('active');
+  if(v==='wrongbook')renderWrongBook();
+  if(v==='dashboard')renderDashboard();
+  if(v==='kmap')renderKMap();
+  if(v==='report')renderReport();
+  if(v==='english')loadWord();
+}
+function renderMath(){if(window.MathJax&&MathJax.typesetPromise)setTimeout(()=>MathJax.typesetPromise().catch(()=>{}),100);}
+function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+// ═══════════════════════════════════════════
+// LOGIN SYSTEM
+// ═══════════════════════════════════════════
+let codeTimer=null;
+function showLoginModal(){document.getElementById('login-modal').classList.add('show');}
+function showUserPanel(){
+  if(S.user)alert(`用户：${S.user.name||S.user.phone}\n手机：${S.user.phone}\n\n点确定退出登录`);
+  else showLoginModal();
+}
+async function sendCode(){
+  const phone=document.getElementById('login-phone').value.trim();
+  if(!/^1\d{10}$/.test(phone)){alert('请输入正确的手机号');return;}
+  const btn=document.getElementById('code-btn');btn.disabled=true;
+  // Simulate sending code (实际项目需接入短信服务)
+  alert('验证码已发送（演示模式：请输入 123456）');
+  let count=60;btn.textContent=`${count}s`;
+  codeTimer=setInterval(()=>{count--;if(count<=0){clearInterval(codeTimer);btn.disabled=false;btn.textContent='获取验证码';}else btn.textContent=`${count}s`;},1000);
+}
+function doLogin(){
+  const phone=document.getElementById('login-phone').value.trim();
+  const code=document.getElementById('login-code').value.trim();
+  const name=document.getElementById('login-name').value.trim();
+  if(!/^1\d{10}$/.test(phone)){alert('请输入正确的手机号');return;}
+  if(!code){alert('请输入验证码');return;}
+  // Demo: accept any code (实际项目需验证)
+  S.user={phone,name:name||phone.slice(0,3)+'****'+phone.slice(-4),loginAt:Date.now()};
+  document.getElementById('user-btn').textContent=S.user.name[0]||'👤';
+  document.getElementById('login-modal').classList.remove('show');
+  saveState();alert(`欢迎，${S.user.name}！\n登录成功，学习记录将云端保存。`);
+}
+function skipLogin(){document.getElementById('login-modal').classList.remove('show');localStorage.setItem('skip_login','1');}
+
+// ═══════════════════════════════════════════
+// THEME & FONT
+// ═══════════════════════════════════════════
+const THEMES={dark:{meta:'#0a0a0a'},white:{meta:'#fff'},green:{meta:'#f0f4ee'},warm:{meta:'#fdf6e3'},blue:{meta:'#f0f4f8'}};
+const FONT_LEVELS=[{label:'小',q:14,opt:13},{label:'中',q:16,opt:15},{label:'大',q:18,opt:16},{label:'特大',q:20,opt:18}];
+let curFont=1;
+function setTheme(name,el){
+  document.documentElement.setAttribute('data-theme',name==='dark'?'':name);
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=THEMES[name]?.meta||'#0a0a0a';
+  document.querySelectorAll('.tdot').forEach(d=>d.classList.remove('active'));el.classList.add('active');
+  localStorage.setItem('gk_theme',name);
+}
+function changeFontSize(d){curFont=Math.max(0,Math.min(FONT_LEVELS.length-1,curFont+d));applyFont();localStorage.setItem('gk_font',curFont);}
+function applyFont(){
+  const lv=FONT_LEVELS[curFont];document.getElementById('font-disp').textContent=lv.label;
+  let s=document.getElementById('font-override');if(!s){s=document.createElement('style');s.id='font-override';document.head.appendChild(s);}
+  s.textContent=`.qtext{font-size:${lv.q}px!important}.opt{font-size:${lv.opt}px!important}.asec-content,.step-text{font-size:${lv.q-1}px!important}.passage{font-size:${lv.q-1}px!important}`;
+}
+function loadThemeFont(){
+  const t=localStorage.getItem('gk_theme')||'dark';
+  if(t!=='dark'){document.documentElement.setAttribute('data-theme',t);const dot=document.querySelector(`.tdot-${t}`);if(dot){document.querySelectorAll('.tdot').forEach(d=>d.classList.remove('active'));dot.classList.add('active');}}
+  curFont=parseInt(localStorage.getItem('gk_font')??'1');if(isNaN(curFont))curFont=1;applyFont();
+}
+
+// ═══════════════════════════════════════════
+// PERSISTENCE
+// ═══════════════════════════════════════════
+
+function saveAIQuestions(subject){
+  try{
+    const builtinIds=new Set((INLINE_QUESTIONS[subject]||[]).map(q=>q.id));
+    const aiOnly=S.allQ[subject].filter(q=>!builtinIds.has(q.id));
+    if(aiOnly.length===0)return;
+    localStorage.setItem('gk_aiq_'+subject,JSON.stringify(aiOnly));
+  }catch(e){}
+}
+function loadAIQuestions(){
+  Object.keys(SUBJECTS).forEach(s=>{
+    try{
+      const saved=localStorage.getItem('gk_aiq_'+s);
+      if(!saved)return;
+      const aiQs=JSON.parse(saved);
+      const existIds=new Set(S.allQ[s].map(q=>q.id));
+      const newQs=aiQs.filter(q=>!existIds.has(q.id));
+      if(newQs.length>0)S.allQ[s].push(...newQs);
+    }catch(e){}
+  });
+}
+function saveState(){
+  try{localStorage.setItem('gk_v4',JSON.stringify({correct:S.correct,wrong:S.wrong,streak:S.streak,maxStreak:S.maxStreak,subjectStats:S.subjectStats,wrongQuestions:S.wrongQuestions,user:S.user,wordIdx:S.wordIdx,wordToday:S.wordToday,wordKnown:S.wordKnown,wordUnknown:S.wordUnknown,planTasks:S.planTasks,historyRates:S.historyRates,ts:Date.now()}));}catch(e){}
+}
+function loadState(){
+  try{
+    const d=JSON.parse(localStorage.getItem('gk_v4')||'{}');
+    if(!d.ts||Date.now()-d.ts>30*86400000)return;
+    S.correct=d.correct||0;S.wrong=d.wrong||0;S.streak=d.streak||0;S.maxStreak=d.maxStreak||0;
+    if(d.subjectStats)Object.assign(S.subjectStats,d.subjectStats);
+    if(d.wrongQuestions)S.wrongQuestions=d.wrongQuestions;
+    if(d.user)S.user=d.user;
+    if(d.wordIdx)S.wordIdx=d.wordIdx;if(d.wordToday)S.wordToday=d.wordToday;
+    if(d.wordKnown)S.wordKnown=d.wordKnown;if(d.wordUnknown)S.wordUnknown=d.wordUnknown;
+    if(d.planTasks)S.planTasks=d.planTasks;
+    if(d.historyRates)S.historyRates=d.historyRates;
+    updateHeader();updateWrongBadge();
+    if(S.user)document.getElementById('user-btn').textContent=S.user.name?.[0]||'👤';
+  }catch(e){}
+}
+
+// ═══════════════════════════════════════════
+// PWA
+// ═══════════════════════════════════════════
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!localStorage.getItem('installed')&&!localStorage.getItem('install_no'))document.getElementById('install-bar').classList.add('show');});
+document.getElementById('ib-btn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();const{outcome}=await deferredPrompt.userChoice;if(outcome==='accepted')localStorage.setItem('installed','1');deferredPrompt=null;dismissInstall();};
+function dismissInstall(){document.getElementById('install-bar').classList.remove('show');localStorage.setItem('install_no','1');}
+window.addEventListener('appinstalled',()=>{dismissInstall();localStorage.setItem('installed','1');});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+loadThemeFont();
+loadState();
+loadAllQ();
+loadWritingPrompt();
+// Show login modal for new users
+if(!S.user&&!localStorage.getItem('skip_login'))setTimeout(showLoginModal,1500);
+</script>
+</body>
+</html>

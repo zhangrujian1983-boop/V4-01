@@ -1,0 +1,33 @@
+{
+  "envId": "{{ENV_ID}}",
+  "framework": {
+    "name": "gaokao-study",
+    "plugins": {
+      "client": {
+        "use": "@cloudbase/framework-plugin-website",
+        "inputs": {
+          "buildCommand": "",
+          "outputPath": "./",
+          "deployPath": "/"
+        }
+      },
+      "server": {
+        "use": "@cloudbase/framework-plugin-node",
+        "inputs": {
+          "entry": "api",
+          "path": "/api",
+          "name": "gaokao-api",
+          "runtime": "Nodejs18.15",
+          "memory": 256,
+          "timeout": 30,
+          "environment": [
+            {
+              "key": "DEEPSEEK_API_KEY",
+              "value": "{{DEEPSEEK_API_KEY}}"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

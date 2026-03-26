@@ -1,0 +1,12 @@
+{
+  "name": "gaokao-study-api",
+  "version": "1.0.0",
+  "description": "突破高考 AI学习系统 API",
+  "main": "api/index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}

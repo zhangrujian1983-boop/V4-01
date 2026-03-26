@@ -1,0 +1,504 @@
+[
+  {
+    "id": "eng_001",
+    "subject": "english",
+    "type": "choice",
+    "topic": "阅读理解",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "Scientists have discovered that music activates multiple areas of the brain simultaneously. This explains why music is used in therapy.\n\nAccording to the passage, music therapy helps patients because ___.",
+    "options": [
+      "A. music is easy to understand",
+      "B. music activates several brain regions simultaneously",
+      "C. scientists enjoy music experiments",
+      "D. patients prefer music to medicine"
+    ],
+    "answer": 1,
+    "analysis": "细节题：原文关键句listening to music activates multiple areas of the brain simultaneously...This explains why music is used in therapy",
+    "tip": "🔑 阅读理解：定位关键词，找同义替换，排除无中生有",
+    "knowledgePoints": [
+      "阅读理解",
+      "细节题"
+    ]
+  },
+  {
+    "id": "eng_002",
+    "subject": "english",
+    "type": "choice",
+    "topic": "时态语法",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "By the time she ___ at the station, the train ___ already left.",
+    "options": [
+      "A. arrives / had already left",
+      "B. arrived / had already left",
+      "C. had arrived / already left",
+      "D. arrived / already leaves"
+    ],
+    "answer": 1,
+    "analysis": "By the time + 从句（过去）用一般过去时，主句用过去完成时。arrived + had already left，选B。",
+    "tip": "🔑 By the time（过去）：从句did + 主句had done",
+    "knowledgePoints": [
+      "时态",
+      "过去完成时"
+    ]
+  },
+  {
+    "id": "eng_003",
+    "subject": "english",
+    "type": "choice",
+    "topic": "词汇辨析",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "The new policy will ___ all students, regardless of their backgrounds.",
+    "options": [
+      "A. effect",
+      "B. affect",
+      "C. infect",
+      "D. reflect"
+    ],
+    "answer": 1,
+    "analysis": "affect是动词意为影响；effect通常是名词。句意：这项政策将影响所有学生，选B。",
+    "tip": "🔑 affect动词（影响）vs effect名词（效果）",
+    "knowledgePoints": [
+      "词汇辨析",
+      "affect/effect"
+    ]
+  },
+  {
+    "id": "eng_004",
+    "subject": "english",
+    "type": "choice",
+    "topic": "定语从句",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "The scientist ___ won the Nobel Prize gave a speech at our school yesterday.",
+    "options": [
+      "A. who",
+      "B. which",
+      "C. what",
+      "D. whose"
+    ],
+    "answer": 0,
+    "analysis": "先行词是scientist（人），从句中缺主语，用who。",
+    "tip": "🔑 定语从句：人用who/whom/whose，物用which，均可用that",
+    "knowledgePoints": [
+      "定语从句",
+      "关系代词"
+    ]
+  },
+  {
+    "id": "eng_005",
+    "subject": "english",
+    "type": "choice",
+    "topic": "非谓语动词",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "___ by the beautiful scenery, the tourists decided to stay for another day.",
+    "options": [
+      "A. Attracted",
+      "B. Attracting",
+      "C. To attract",
+      "D. Having attracted"
+    ],
+    "answer": 0,
+    "analysis": "主语tourists是被吸引的（被动），用过去分词Attracted作状语，表被动和原因。",
+    "tip": "🔑 非谓语：主动用doing/to do；被动用done",
+    "knowledgePoints": [
+      "非谓语动词",
+      "分词"
+    ]
+  },
+  {
+    "id": "eng_006",
+    "subject": "english",
+    "type": "choice",
+    "topic": "虚拟语气",
+    "difficulty": "高考",
+    "source": "高考",
+    "text": "If I ___ you, I would apologize to her immediately.",
+    "options": [
+      "A. am",
+      "B. was",
+      "C. were",
+      "D. had been"
+    ],
+    "answer": 2,
+    "analysis": "虚拟语气表示与现在事实相反，if从句用were（所有人称都用were）。",
+    "tip": "🔑 与现在相反：if + were/did，主句 would do",
+    "knowledgePoints": [
+      "虚拟语气",
+      "条件句"
+    ]
+  },
+  {
+    "id": "eng_007",
+    "subject": "english",
+    "type": "fill",
+    "topic": "语法填空",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "It is important ___ (develop) good study habits from an early age.",
+    "answer": "to develop",
+    "analysis": "It is important to do sth.是固定句型，用不定式作真正主语，it是形式主语。",
+    "tip": "🔑 It is + adj + to do sth（不定式作真正主语）",
+    "knowledgePoints": [
+      "不定式",
+      "形式主语"
+    ]
+  },
+  {
+    "id": "eng_008",
+    "subject": "english",
+    "type": "choice",
+    "topic": "情态动词",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "You ___ return the book today; you can keep it until next week.",
+    "options": [
+      "A. must",
+      "B. neednt",
+      "C. mustnt",
+      "D. shouldnt"
+    ],
+    "answer": 1,
+    "analysis": "neednt = dont need to，表示不必要。mustnt表示禁止。句意：你不必今天还书。",
+    "tip": "🔑 neednt=不必要；mustnt=禁止，语气更强",
+    "knowledgePoints": [
+      "情态动词",
+      "语气"
+    ]
+  },
+  {
+    "id": "eng_009",
+    "subject": "english",
+    "type": "fill",
+    "topic": "单词拼写",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "根据汉语提示写出单词：The doctor r___ (推荐) that she rest for a week.",
+    "answer": "recommended",
+    "analysis": "recommend意为推荐/建议，过去式recommended，注意双写m。",
+    "tip": "🔑 recommend注意拼写：re-com-mend，双m",
+    "knowledgePoints": [
+      "单词拼写",
+      "词汇"
+    ]
+  },
+  {
+    "id": "eng_010",
+    "subject": "english",
+    "type": "choice",
+    "topic": "被动语态",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "The new bridge ___ last year.",
+    "options": [
+      "A. built",
+      "B. was built",
+      "C. has been built",
+      "D. is built"
+    ],
+    "answer": 1,
+    "analysis": "last year是过去时间标志，主语bridge是被建造的（被动），用一般过去时被动：was built。",
+    "tip": "🔑 被动语态：be + 过去分词；时态由be动词决定",
+    "knowledgePoints": [
+      "被动语态",
+      "时态"
+    ]
+  },
+  {
+    "id": "eng_011",
+    "subject": "english",
+    "type": "fill",
+    "topic": "语法填空",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "The number of students who study abroad ___ (increase) rapidly in recent years.",
+    "answer": "has increased",
+    "analysis": "The number of作主语时谓语用单数；recent years配现在完成时，用has increased。",
+    "tip": "🔑 the number of + 名词 → 单数；a number of + 名词 → 复数",
+    "knowledgePoints": [
+      "主谓一致",
+      "现在完成时"
+    ]
+  },
+  {
+    "id": "eng_012",
+    "subject": "english",
+    "type": "choice",
+    "topic": "连词用法",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "I was about to leave ___ the phone rang.",
+    "options": [
+      "A. when",
+      "B. while",
+      "C. as",
+      "D. since"
+    ],
+    "answer": 0,
+    "analysis": "be about to do...when...是固定句型，表示正要做某事，这时突然...，选when。",
+    "tip": "🔑 固定句型：be about to do...when（正要...突然...）",
+    "knowledgePoints": [
+      "连词",
+      "固定句型"
+    ]
+  },
+  {
+    "id": "eng_013",
+    "subject": "english",
+    "type": "choice",
+    "topic": "主谓一致",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "Not only the students but also the teacher ___ looking forward to the holiday.",
+    "options": [
+      "A. are",
+      "B. is",
+      "C. were",
+      "D. was"
+    ],
+    "answer": 1,
+    "analysis": "Not only...but also连接主语时，谓语与最近的主语（teacher）保持一致，teacher是单数，用is。",
+    "tip": "🔑 就近原则：not only...but also；either...or；neither...nor",
+    "knowledgePoints": [
+      "主谓一致",
+      "就近原则"
+    ]
+  },
+  {
+    "id": "eng_014",
+    "subject": "english",
+    "type": "judge",
+    "topic": "时态辨析",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "判断：在时间状语从句和条件状语从句中，用一般现在时表将来。（如：When he comes, I will tell him.）",
+    "answer": "正确",
+    "analysis": "在时间状语从句（when/before/after等）和条件状语从句（if/unless等）中，用一般现在时表示将来，主句用将来时。",
+    "tip": "🔑 时间/条件从句：用现在时表将来，主句用will",
+    "knowledgePoints": [
+      "时态",
+      "状语从句"
+    ]
+  },
+  {
+    "id": "eng_015",
+    "subject": "english",
+    "type": "choice",
+    "topic": "词汇运用",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "The teacher asked the students to ___ their homework before class.",
+    "options": [
+      "A. hand in",
+      "B. hand out",
+      "C. hand over",
+      "D. hand down"
+    ],
+    "answer": 0,
+    "analysis": "hand in = 上交；hand out = 分发；hand over = 移交；hand down = 传下来。上交作业用hand in。",
+    "tip": "🔑 hand短语：in上交、out分发、over移交、down传承",
+    "knowledgePoints": [
+      "短语动词",
+      "词义辨析"
+    ]
+  },
+  {
+    "id": "eng_016",
+    "subject": "english",
+    "type": "choice",
+    "topic": "句型转换",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "He is so young that he cant understand this. 改写：He is ___ young ___ understand this.",
+    "options": [
+      "A. too...to",
+      "B. so...that",
+      "C. such...that",
+      "D. enough...to"
+    ],
+    "answer": 0,
+    "analysis": "so...that可以转换为too...to（太…而不能）。too young to understand = so young that he cant understand。",
+    "tip": "🔑 too...to = so...that不能；enough to = so...that能",
+    "knowledgePoints": [
+      "句型转换",
+      "too...to"
+    ]
+  },
+  {
+    "id": "eng_017",
+    "subject": "english",
+    "type": "fill",
+    "topic": "语法填空",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "He spoke so fast ___ nobody could understand him.",
+    "answer": "that",
+    "analysis": "so...that...是固定句型，表示如此...以至于...，此处填that。",
+    "tip": "🔑 so + adj/adv + that（结果状语从句）",
+    "knowledgePoints": [
+      "so...that",
+      "结果状语从句"
+    ]
+  },
+  {
+    "id": "eng_018",
+    "subject": "english",
+    "type": "choice",
+    "topic": "阅读理解",
+    "difficulty": "高考",
+    "source": "高考",
+    "text": "Emotional intelligence (EI) can be developed and improved through practice, unlike IQ which remains stable throughout life.\n\nWhich of the following is TRUE according to the passage?",
+    "options": [
+      "A. EI and IQ are both fixed throughout life",
+      "B. High EI leads to poor leadership skills",
+      "C. EI can be improved through practice",
+      "D. EI only refers to managing our own emotions"
+    ],
+    "answer": 2,
+    "analysis": "原文：unlike IQ which remains stable, EI can be developed and improved through practice. C是正确转述。",
+    "tip": "🔑 判断正误题：找原文依据，原文没有的不选",
+    "knowledgePoints": [
+      "阅读理解",
+      "判断正误"
+    ]
+  },
+  {
+    "id": "eng_019",
+    "subject": "english",
+    "type": "fill",
+    "topic": "单词拼写",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "根据提示填写：Due to bad weather, the flight was c___ (取消).",
+    "answer": "cancelled",
+    "analysis": "cancel意为取消，过去式是cancelled（英式），注意双写l。",
+    "tip": "🔑 cancel → cancelled（双写l）",
+    "knowledgePoints": [
+      "单词拼写",
+      "词汇"
+    ]
+  },
+  {
+    "id": "eng_020",
+    "subject": "english",
+    "type": "choice",
+    "topic": "写作技巧",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "在英语议论文写作中，下列哪个连接词表示转折？",
+    "options": [
+      "A. Furthermore",
+      "B. Therefore",
+      "C. However",
+      "D. Similarly"
+    ],
+    "answer": 2,
+    "analysis": "However表转折；Furthermore表递进；Therefore表结果；Similarly表相似。",
+    "tip": "🔑 写作连接词：However（转折）、Therefore（结果）、Furthermore（递进）",
+    "knowledgePoints": [
+      "写作",
+      "连接词"
+    ]
+  },
+  {
+    "id": "eng_021",
+    "subject": "english",
+    "type": "choice",
+    "topic": "完形填空",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "At the animal shelter, every morning I would ___ the animals and clean their spaces.",
+    "options": [
+      "A. feed",
+      "B. sell",
+      "C. ignore",
+      "D. release"
+    ],
+    "answer": 0,
+    "analysis": "语境：在动物收容所当志愿者，每天早上照顾动物，feed（喂食）最符合语境。",
+    "tip": "🔑 完形填空：先通读把握主旨，结合语境选词",
+    "knowledgePoints": [
+      "完形填空",
+      "语境理解"
+    ]
+  },
+  {
+    "id": "eng_022",
+    "subject": "english",
+    "type": "judge",
+    "topic": "词法知识",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "判断：副词修饰形容词或其他副词时，放在被修饰词的前面。（如：very beautiful，quite quickly）",
+    "answer": "正确",
+    "analysis": "英语中副词修饰形容词（very beautiful）或其他副词（quite quickly）时，放在被修饰词前面。",
+    "tip": "🔑 副词+形容词/副词：very beautiful, quite quickly",
+    "knowledgePoints": [
+      "副词",
+      "词序"
+    ]
+  },
+  {
+    "id": "eng_023",
+    "subject": "english",
+    "type": "choice",
+    "topic": "代词用法",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "--- Whose book is this? --- It must be ___. She left it here this morning.",
+    "options": [
+      "A. Mary",
+      "B. Marys",
+      "C. she",
+      "D. hers"
+    ],
+    "answer": 3,
+    "analysis": "此处是名词性物主代词，hers相当于Marys book（她的书），独立使用用hers。",
+    "tip": "🔑 名词性物主代词：mine/yours/his/hers/ours/theirs（独立使用）",
+    "knowledgePoints": [
+      "代词",
+      "物主代词"
+    ]
+  },
+  {
+    "id": "eng_024",
+    "subject": "english",
+    "type": "choice",
+    "topic": "态度题",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "With rapid AI development, many worry about job displacement. However, experts point out that AI will also create new types of jobs.\n\nThe authors attitude toward AI and employment is best described as ___.",
+    "options": [
+      "A. deeply pessimistic",
+      "B. cautiously optimistic",
+      "C. completely indifferent",
+      "D. extremely alarmed"
+    ],
+    "answer": 1,
+    "analysis": "作者通过however转折，指出AI会创造新工作，态度是谨慎乐观。排除极端选项。",
+    "tip": "🔑 态度题：however后是作者真实立场；排除deeply/extremely等极端词",
+    "knowledgePoints": [
+      "阅读理解",
+      "态度题"
+    ]
+  },
+  {
+    "id": "eng_025",
+    "subject": "english",
+    "type": "fill",
+    "topic": "写作套语",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "英语感谢信结尾，填入正式表达：___ again for your kind assistance. I look forward to your reply.",
+    "answer": "Thank you",
+    "analysis": "正式感谢信结尾：Thank you again for...（再次感谢），然后用I look forward to your reply（期待回复）。",
+    "tip": "🔑 书信结尾：Thank you for... / I look forward to hearing from you",
+    "knowledgePoints": [
+      "书信写作",
+      "正式英语"
+    ]
+  }
+]

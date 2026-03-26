@@ -1,0 +1,490 @@
+[
+  {
+    "id": "chi_001",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "文言文实词",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "下列加点字解释正确的是（①学而时习之习温习 ②省吾身省反省 ③温故知新故故事 ④知之为知之知知识）",
+    "options": [
+      "A. ①②正确",
+      "B. ②③正确",
+      "C. ③④正确",
+      "D. ①④正确"
+    ],
+    "answer": 0,
+    "analysis": "①习=温习✓ ②省=反省✓ ③故是旧知识不是故事× ④第一个知=知道×",
+    "tip": "🔑 文言实词结合语境，切忌望文生义",
+    "knowledgePoints": [
+      "文言实词",
+      "论语"
+    ]
+  },
+  {
+    "id": "chi_002",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "诗歌鉴赏",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "对杜甫登高中万里悲秋常作客百年多病独登台赏析不正确的是",
+    "options": [
+      "A. 此联情景交融表达悲秋之情",
+      "B. 百年指年老多病点明身体状况",
+      "C. 万里指离家远常作客写漂泊",
+      "D. 此联含八重悲情艺术成就极高"
+    ],
+    "answer": 0,
+    "analysis": "此联是直抒胸臆，不是情景交融。情景交融是前两句风急天高猿啸哀。",
+    "tip": "🔑 情景交融需有景物描写；直抒胸臆直接表达情感",
+    "knowledgePoints": [
+      "诗歌鉴赏",
+      "杜甫"
+    ]
+  },
+  {
+    "id": "chi_003",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "现代文阅读",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "文段：文化是民族的精神和灵魂，是国家发展和民族振兴的强大力量。中华文化历经数千年发展积累了丰富思想遗产。在全球化背景下，如何传承中华文化是重要课题。下列理解不正确的是",
+    "options": [
+      "A. 文化对国家发展有重要作用",
+      "B. 中华文化在数千年中积累形成",
+      "C. 全球化背景下传统文化传承是重要课题",
+      "D. 中华传统文化已完全融入现代社会"
+    ],
+    "answer": 3,
+    "analysis": "D错：原文说如何传承说明还未完成，已完全融入是无中生有。",
+    "tip": "🔑 阅读四大陷阱：无中生有、曲解原意、偷换概念、混淆时态",
+    "knowledgePoints": [
+      "现代文阅读",
+      "信息筛选"
+    ]
+  },
+  {
+    "id": "chi_004",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "名著阅读",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "关于红楼梦说法不正确的是",
+    "options": [
+      "A. 作者曹雪芹，后四十回高鹗续写",
+      "B. 可叹停机德堪怜咏絮才是林黛玉单独判词",
+      "C. 贾宝玉出生时口含通灵宝玉",
+      "D. 金陵十二钗正册包含王熙凤"
+    ],
+    "answer": 1,
+    "analysis": "停机德指薛宝钗，咏絮才指林黛玉，这是两人合并判词，不是黛玉单独判词。",
+    "tip": "🔑 停机德=宝钗，咏絮才=黛玉，两人合判词",
+    "knowledgePoints": [
+      "红楼梦",
+      "名著阅读"
+    ]
+  },
+  {
+    "id": "chi_005",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "文言虚词",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "下列之字用法与其他三项不同的是",
+    "options": [
+      "A. 学而时习之（代词）",
+      "B. 君之病在肌肤（助词的）",
+      "C. 送孟浩然之广陵（动词到）",
+      "D. 辍耕之垄上（动词到）"
+    ],
+    "answer": 1,
+    "analysis": "B中之是结构助词的；ACD分别是代词、动词到、动词到。",
+    "tip": "🔑 之：①代词 ②助词的 ③动词到 ④取消独立性",
+    "knowledgePoints": [
+      "文言虚词",
+      "之"
+    ]
+  },
+  {
+    "id": "chi_006",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "字形辨析",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "没有错别字的一组是",
+    "options": [
+      "A. 戒骄戒燥 再接再厉",
+      "B. 食不果腹 墨守成规",
+      "C. 出奇至胜 山清水秀",
+      "D. 再接再励 坚贞不屈"
+    ],
+    "answer": 1,
+    "analysis": "B全对。A：戒骄戒躁；C：出奇制胜；D：再接再厉",
+    "tip": "🔑 再接再厉、戒骄戒躁、出奇制胜",
+    "knowledgePoints": [
+      "字形",
+      "错别字"
+    ]
+  },
+  {
+    "id": "chi_007",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "修辞手法",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "使用修辞手法与其他三句不同的是",
+    "options": [
+      "A. 春天像小姑娘花枝招展的",
+      "B. 那景色简直是一幅青绿山水画",
+      "C. 红的像火粉的像霞白的像雪",
+      "D. 叶子像亭亭的舞女的裙"
+    ],
+    "answer": 1,
+    "analysis": "B是暗喻用是连接；ACD是明喻用像连接。",
+    "tip": "🔑 明喻用像/如，暗喻用是/变成",
+    "knowledgePoints": [
+      "修辞",
+      "比喻"
+    ]
+  },
+  {
+    "id": "chi_008",
+    "subject": "chinese",
+    "type": "fill",
+    "topic": "古诗文默写",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "补全：会当凌绝顶，______。（杜甫望岳）",
+    "answer": "一览众山小",
+    "analysis": "出自杜甫望岳，表达不怕困难、勇于攀登的雄心壮志。",
+    "tip": "🔑 望岳：会当凌绝顶，一览众山小",
+    "knowledgePoints": [
+      "默写",
+      "杜甫"
+    ]
+  },
+  {
+    "id": "chi_009",
+    "subject": "chinese",
+    "type": "fill",
+    "topic": "古诗文默写",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "补全：长风破浪会有时，______。（李白行路难）",
+    "answer": "直挂云帆济沧海",
+    "analysis": "出自李白行路难，表达乐观自信，相信终能实现理想。",
+    "tip": "🔑 行路难：长风破浪会有时，直挂云帆济沧海",
+    "knowledgePoints": [
+      "默写",
+      "李白"
+    ]
+  },
+  {
+    "id": "chi_010",
+    "subject": "chinese",
+    "type": "fill",
+    "topic": "古诗文默写",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "补全岳阳楼记名句：先天下之忧而忧，______。（范仲淹）",
+    "answer": "后天下之乐而乐",
+    "analysis": "出自范仲淹岳阳楼记，表达忧国忧民的政治抱负。",
+    "tip": "🔑 岳阳楼记：先天下之忧而忧，后天下之乐而乐",
+    "knowledgePoints": [
+      "默写",
+      "范仲淹"
+    ]
+  },
+  {
+    "id": "chi_011",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "文学常识",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "下列说法正确的是",
+    "options": [
+      "A. 史记是我国第一部编年体通史",
+      "B. 诗经分风雅颂三部分",
+      "C. 李白被称为诗圣杜甫被称为诗仙",
+      "D. 水浒传的作者是罗贯中"
+    ],
+    "answer": 1,
+    "analysis": "B正确。A错：史记是纪传体；C错：李白诗仙杜甫诗圣；D错：水浒传作者施耐庵",
+    "tip": "🔑 史记=纪传体；李白=诗仙；杜甫=诗圣",
+    "knowledgePoints": [
+      "文学常识"
+    ]
+  },
+  {
+    "id": "chi_012",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "成语运用",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "下列成语使用正确的是",
+    "options": [
+      "A. 他演讲抑扬顿挫，听众如坐春风",
+      "B. 这题很简单，他不假思索答出正确答案",
+      "C. 老师讲课绘声绘色，同学们感同身受都听懂了",
+      "D. 运动会上我校不孚众望取得冠军"
+    ],
+    "answer": 1,
+    "analysis": "B正确。A：如坐春风指受教化感染不是陶醉；C：感同身受指替人感谢不是身临其境；D：不孚众望是贬义应用不负众望",
+    "tip": "🔑 不负众望（褒）不孚众望（贬）",
+    "knowledgePoints": [
+      "成语",
+      "感情色彩"
+    ]
+  },
+  {
+    "id": "chi_013",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "病句辨析",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "没有语病的句子是",
+    "options": [
+      "A. 通过这次活动，使我深受教育",
+      "B. 他语文成绩不仅在班里名列前茅，在年级也是佼佼者",
+      "C. 能否保持良好心态是高考成功的关键",
+      "D. 我们必须认真克服并善于发现工作中的缺点"
+    ],
+    "answer": 1,
+    "analysis": "B正确。A：主语残缺去掉通过或使；C：两面对一面；D：语序不当应先发现后克服",
+    "tip": "🔑 常见病句：主语残缺、搭配不当、语序不当、两面对一面",
+    "knowledgePoints": [
+      "病句",
+      "语法"
+    ]
+  },
+  {
+    "id": "chi_014",
+    "subject": "chinese",
+    "type": "fill",
+    "topic": "古诗文默写",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "补全水调歌头名句：但愿人长久，______。（苏轼）",
+    "answer": "千里共婵娟",
+    "analysis": "出自苏轼水调歌头，表达对远方亲人的美好祝愿。",
+    "tip": "🔑 水调歌头：但愿人长久，千里共婵娟",
+    "knowledgePoints": [
+      "默写",
+      "苏轼"
+    ]
+  },
+  {
+    "id": "chi_015",
+    "subject": "chinese",
+    "type": "judge",
+    "topic": "文学常识",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "判断：荷塘月色、背影的作者是朱自清，故乡的作者是鲁迅。",
+    "answer": "正确",
+    "analysis": "荷塘月色和背影都是朱自清散文名篇；故乡是鲁迅短篇小说，收录在呐喊中。",
+    "tip": "🔑 朱自清：荷塘月色、背影；鲁迅：故乡、孔乙己",
+    "knowledgePoints": [
+      "文学常识"
+    ]
+  },
+  {
+    "id": "chi_016",
+    "subject": "chinese",
+    "type": "fill",
+    "topic": "古诗文默写",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "补全醉翁亭记名句：醉翁之意不在酒，______。（欧阳修）",
+    "answer": "在乎山水之间也",
+    "analysis": "出自欧阳修醉翁亭记，意为真正的兴趣在山水之间。",
+    "tip": "🔑 醉翁之意不在酒，在乎山水之间也",
+    "knowledgePoints": [
+      "默写",
+      "欧阳修"
+    ]
+  },
+  {
+    "id": "chi_017",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "文言翻译",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "翻译学而不思则罔思而不学则殆正确的是",
+    "options": [
+      "A. 学了不思考就会迷惑，光思考不学习就会危险",
+      "B. 学习不认真就会失败，思考不深入就会懈怠",
+      "C. 只学不思则无收获，只思不学则精神疲惫",
+      "D. 学而不努力则没有收获，思而不学则很危险"
+    ],
+    "answer": 0,
+    "analysis": "罔=迷惑无所得；殆=危险。A最准确。",
+    "tip": "🔑 罔=迷惑；殆=危险",
+    "knowledgePoints": [
+      "文言翻译",
+      "论语"
+    ]
+  },
+  {
+    "id": "chi_018",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "作文立意",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "材料呈现站在巨人肩膀上才能看得更远和走自己的路让别人说去两种观点，最佳立意是",
+    "options": [
+      "A. 做人要自信不理会别人看法",
+      "B. 继承与创新并重在传承中超越",
+      "C. 要多向他人请教虚心学习",
+      "D. 人生要走自己的路不盲从"
+    ],
+    "answer": 1,
+    "analysis": "B最佳。材料呈现两种观点的辩证关系，立意要辩证统一，不能只取一面。",
+    "tip": "🔑 材料呈现矛盾两面→立意要辩证统一",
+    "knowledgePoints": [
+      "作文立意",
+      "辩证思维"
+    ]
+  },
+  {
+    "id": "chi_019",
+    "subject": "chinese",
+    "type": "judge",
+    "topic": "诗歌常识",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "判断：律诗共八句，分首联、颔联、颈联、尾联，其中颔联和颈联必须对仗。",
+    "answer": "正确",
+    "analysis": "律诗八句四联，颔联颈联必须对仗，首联尾联可对可不对。",
+    "tip": "🔑 律诗8句4联；颔联颈联必须对仗",
+    "knowledgePoints": [
+      "律诗",
+      "诗歌常识"
+    ]
+  },
+  {
+    "id": "chi_020",
+    "subject": "chinese",
+    "type": "fill",
+    "topic": "古诗文默写",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "补全茅屋为秋风所破歌名句：安得广厦千万间，______！（杜甫）",
+    "answer": "大庇天下寒士俱欢颜",
+    "analysis": "出自杜甫茅屋为秋风所破歌，表达忧国忧民的博大胸怀。",
+    "tip": "🔑 安得广厦千万间，大庇天下寒士俱欢颜",
+    "knowledgePoints": [
+      "默写",
+      "杜甫"
+    ]
+  },
+  {
+    "id": "chi_021",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "字音辨析",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "下列字音完全正确的是",
+    "options": [
+      "A. 参差cenci、脊梁jiliang、蹊跷qiqiao",
+      "B. 自给自足ji、应届ying、咳嗽haisou",
+      "C. 强迫qiang、处理chu、着落zhualuo",
+      "D. 模样mu、泥淖nao、翘首qiao"
+    ],
+    "answer": 3,
+    "analysis": "D全对。A：蹊跷=qiqiao；B：咳嗽=kesou；C：着落=zhuoluo",
+    "tip": "🔑 易错：蹊跷qiqiao、咳嗽kesou、着落zhuoluo",
+    "knowledgePoints": [
+      "字音",
+      "语言基础"
+    ]
+  },
+  {
+    "id": "chi_022",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "语言运用",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "语句衔接最恰当的是：读书是一种享受。___，你会感到心旷神怡。",
+    "options": [
+      "A. 当你读到妙处时",
+      "B. 读书使人快乐",
+      "C. 书中有无穷乐趣",
+      "D. 因为书是知识海洋"
+    ],
+    "answer": 0,
+    "analysis": "A主语一致，逻辑连贯，读到妙处对应心旷神怡最自然。",
+    "tip": "🔑 句子衔接：主语一致、逻辑连贯、风格统一",
+    "knowledgePoints": [
+      "语言表达",
+      "句子衔接"
+    ]
+  },
+  {
+    "id": "chi_023",
+    "subject": "chinese",
+    "type": "fill",
+    "topic": "古诗文默写",
+    "difficulty": "基础",
+    "source": "高考",
+    "text": "补全出师表名句：受任于败军之际，______。（诸葛亮）",
+    "answer": "奉命于危难之间",
+    "analysis": "出自诸葛亮出师表，表达在最艰难时期接受任命、尽忠职守的精神。",
+    "tip": "🔑 出师表：受任于败军之际，奉命于危难之间",
+    "knowledgePoints": [
+      "默写",
+      "出师表"
+    ]
+  },
+  {
+    "id": "chi_024",
+    "subject": "chinese",
+    "type": "choice",
+    "topic": "小说阅读",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "小说三要素中核心要素是",
+    "options": [
+      "A. 情节",
+      "B. 环境",
+      "C. 人物",
+      "D. 主题"
+    ],
+    "answer": 2,
+    "analysis": "人物是小说的核心，情节是骨架，环境是背景，情节和环境都为塑造人物服务。",
+    "tip": "🔑 小说三要素：人物（核心）、情节（骨架）、环境（背景）",
+    "knowledgePoints": [
+      "小说",
+      "文学概念"
+    ]
+  },
+  {
+    "id": "chi_025",
+    "subject": "chinese",
+    "type": "fill",
+    "topic": "古诗文默写",
+    "difficulty": "进阶",
+    "source": "高考",
+    "text": "补全鱼我所欲也名句：生亦我所欲也，义亦我所欲也，______，______。（孟子）",
+    "answer": "二者不可得兼，舍生而取义者也",
+    "analysis": "出自孟子鱼我所欲也，表达舍生取义的人生价值观。",
+    "tip": "🔑 鱼我所欲也：舍生取义",
+    "knowledgePoints": [
+      "默写",
+      "孟子"
+    ]
+  }
+]
